@@ -1,8 +1,11 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  // /p2 was merged into the homepage; keep old links working.
+  // Retired routes: send old links (and search engines) to the homepage.
   async redirects() {
-    return [{ source: "/p2", destination: "/", permanent: true }];
+    return [
+      { source: "/p2", destination: "/", permanent: true },
+      { source: "/original-home", destination: "/", permanent: true },
+    ];
   },
 };
 
