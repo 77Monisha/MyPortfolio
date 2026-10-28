@@ -1,4 +1,5 @@
 import { portfolioFonts } from "@/lib/portfolio-fonts";
+import { pageMetadata } from "@/lib/site";
 import SiteFooter from "../site-footer";
 import CommitHistory from "./commit-history";
 import { CommandPaletteProvider } from "./command-palette";
@@ -11,11 +12,12 @@ import SkillsFile from "./skills-file";
 
 // The GitHub-style Professional View, rendered at / (the homepage), which
 // re-exports this component and metadata.
-export const githubPortfolioMetadata = {
+export const githubPortfolioMetadata = pageMetadata({
   title: "Monisha Chaurasia — Software Engineer Portfolio",
   description:
     "Monisha Chaurasia's developer profile: README, pinned repositories, experience and skills. Software Development Engineer II building with React, Next.js and TypeScript. Open to international opportunities.",
-};
+  path: "/",
+});
 
 export default function GithubPortfolio() {
   return (
