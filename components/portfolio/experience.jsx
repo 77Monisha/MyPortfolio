@@ -2,6 +2,19 @@ import { ArrowUpRight } from "lucide-react";
 import { P1_EXPERIENCE } from "@/lib/portfolio-data";
 import { Eyebrow, RichText, SectionTitle, TagList } from "./primitives";
 
+const MONTHS = "jan feb mar apr may jun jul aug sep oct nov dec".split(" ");
+
+// "April 2024" / "Apr 2024" -> "2024-04", the machine-readable form for
+// <time dateTime>. Throws on anything else so a bad label fails the build.
+function toMonthDate(label) {
+  const [month, year] = label.trim().split(/\s+/);
+  const index = MONTHS.indexOf(month?.slice(0, 3).toLowerCase());
+  if (index === -1 || !/^\d{4}$/.test(year ?? "")) {
+    throw new Error(`Unrecognised experience date: "${label}"`);
+  }
+  return `${year}-${String(index + 1).padStart(2, "0")}`;
+}
+
 function ProjectList({ projects }) {
   return (
     <ul className="mt-3 space-y-4">
@@ -84,10 +97,14 @@ export default function Experience() {
                 />
 
                 <p className="font-code text-xs uppercase leading-relaxed tracking-[0.12em] text-pf-muted">
-                  <time>{job.start}</time>
+                  <time dateTime={toMonthDate(job.start)}>{job.start}</time>
                   <span aria-label="to"> – </span>
                   <br className="hidden md:block" />
-                  {job.end === "Present" ? job.end : <time>{job.end}</time>}
+                  {job.end === "Present" ? (
+                    job.end
+                  ) : (
+                    <time dateTime={toMonthDate(job.end)}>{job.end}</time>
+                  )}
                 </p>
 
                 <div className="mt-2 md:mt-0 md:pl-8">
