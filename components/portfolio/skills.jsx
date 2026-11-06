@@ -17,15 +17,33 @@ import {
   SiPrisma,
   SiReact,
   SiReactquery,
+  SiRazorpay,
   SiReacttable,
   SiRedux,
+  SiSass,
+  SiShadcnui,
   SiSupabase,
+  SiTailwindcss,
   SiTypescript,
   SiVercel,
   SiVitest,
 } from "react-icons/si";
-import { MdAccessibility } from "react-icons/md";
-import { TbApi, TbBrain, TbBug, TbFlame, TbHierarchy } from "react-icons/tb";
+import { MdAccessibility, MdOutlineWeb } from "react-icons/md";
+import {
+  TbApi,
+  TbBrain,
+  TbBug,
+  TbCircleCheck,
+  TbDatabase,
+  TbFlame,
+  TbHierarchy,
+  TbPlugConnected,
+  TbSeo,
+  TbSparkles,
+  TbTestPipe,
+  TbTopologyStar3,
+  TbWorld,
+} from "react-icons/tb";
 import { SKILL_GROUPS } from "@/lib/portfolio-data";
 import { Eyebrow, SectionTitle } from "./primitives";
 
@@ -36,6 +54,10 @@ export const SKILL_ICONS = {
   nextjs: SiNextdotjs,
   html: SiHtml5,
   css: SiCss,
+  tailwind: SiTailwindcss,
+  sass: SiSass,
+  shadcn: SiShadcnui,
+  reactflow: TbTopologyStar3,
   redux: SiRedux,
   zustand: TbHierarchy,
   tanstackquery: SiReactquery,
@@ -48,18 +70,27 @@ export const SKILL_ICONS = {
   playwright: TbBug,
   jest: SiJest,
   vitest: SiVitest,
+  unittest: TbCircleCheck,
+  integrationtest: TbPlugConnected,
   accessibility: MdAccessibility,
   lighthouse: SiLighthouse,
+  globe: TbWorld,
+  web: MdOutlineWeb,
+  seo: TbSeo,
   githubactions: SiGithubactions,
   gemini: SiGooglegemini,
   openai: SiOpenai,
   ai: TbBrain,
+  genai: TbSparkles,
+  vector: TbDatabase,
   fire: TbFlame,
   git: SiGit,
   figma: SiFigma,
   postman: SiPostman,
   vercel: SiVercel,
   docker: SiDocker,
+  cicd: TbTestPipe,
+  razorpay: SiRazorpay,
 };
 
 export default function Skills() {
