@@ -47,6 +47,8 @@ export default function GlyphField({ className, seed = 3 }) {
     let pointer = null;
     let frame = 0;
     let last = 0;
+    let disposed = false;
+    const font = `11px ${getComputedStyle(canvas).fontFamily}`;
 
     const randomGlyph = () => Math.floor(Math.random() * SYMBOLS.length);
 
@@ -58,7 +60,7 @@ export default function GlyphField({ className, seed = 3 }) {
       canvas.width = Math.round(width * dpr);
       canvas.height = Math.round(height * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      ctx.font = `11px ${getComputedStyle(canvas).fontFamily}`;
+      ctx.font = font;
       ctx.textBaseline = "top";
       cols = Math.ceil(width / CELL_W);
       rows = Math.ceil(height / CELL_H);
@@ -116,6 +118,15 @@ export default function GlyphField({ className, seed = 3 }) {
     });
     ro.observe(canvas);
 
+    // Canvas text doesn't wait for (or even request) web fonts: a frame drawn
+    // before JetBrains Mono arrives uses a fallback font, and the reduced-motion
+    // still frame would keep it. Load the font, then redraw.
+    document.fonts?.load(font).then(() => {
+      if (disposed) return;
+      ctx.font = font;
+      draw(performance.now());
+    });
+
     const io = new IntersectionObserver(([entry]) =>
       entry.isIntersecting ? start() : stop(),
     );
@@ -134,6 +145,7 @@ export default function GlyphField({ className, seed = 3 }) {
     }
 
     return () => {
+      disposed = true;
       stop();
       ro.disconnect();
       io.disconnect();
