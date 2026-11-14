@@ -1,13 +1,21 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { ArrowUpRight, Menu, X } from "lucide-react";
+import { ArrowUpRight, Menu, Pause, Play, X } from "lucide-react";
+import {
+  restoreMotionPaused,
+  setMotionPaused,
+  useMotionPaused,
+} from "@/lib/motion-pause";
 import { NAV_LINKS, PROFILE } from "@/lib/portfolio-data";
 import { ButtonLink } from "./primitives";
 import { ViewToggle } from "./view-mode";
 
 export default function SiteHeader() {
   const [open, setOpen] = useState(false);
+  const motionPaused = useMotionPaused();
+
+  useEffect(restoreMotionPaused, []);
 
   useEffect(() => {
     if (!open) return;
@@ -41,29 +49,48 @@ export default function SiteHeader() {
           </ul>
         </nav>
 
-        <div className="hidden items-center gap-4 lg:flex">
-          <ViewToggle />
-          <ButtonLink
-            href={PROFILE.resume}
-            variant="primary"
-            size="sm"
-            icon={ArrowUpRight}
-            external
-          >
-            Resume
-          </ButtonLink>
-        </div>
+        <div className="flex items-center gap-2 lg:gap-4">
+          <div className="hidden items-center gap-4 lg:flex">
+            <ViewToggle />
+            <ButtonLink
+              href={PROFILE.resume}
+              variant="primary"
+              size="sm"
+              icon={ArrowUpRight}
+              external
+            >
+              Resume
+            </ButtonLink>
+          </div>
 
-        <button
-          type="button"
-          className="-mr-2 rounded-md p-2 text-pf-text lg:hidden"
-          aria-expanded={open}
-          aria-controls="mobile-menu"
-          aria-label={open ? "Close menu" : "Open menu"}
-          onClick={() => setOpen((v) => !v)}
-        >
-          {open ? <X className="size-5" /> : <Menu className="size-5" />}
-        </button>
+          {/* WCAG 2.2.2: stops the marquee, glyph field, water ripple and
+              status ping. Same label in both states; aria-pressed says which. */}
+          <button
+            type="button"
+            className="grid size-9 place-items-center rounded-full border border-pf-border text-pf-muted transition-colors hover:text-pf-text"
+            aria-pressed={motionPaused}
+            aria-label="Pause animations"
+            title={motionPaused ? "Play animations" : "Pause animations"}
+            onClick={() => setMotionPaused(!motionPaused)}
+          >
+            {motionPaused ? (
+              <Play aria-hidden className="size-4" />
+            ) : (
+              <Pause aria-hidden className="size-4" />
+            )}
+          </button>
+
+          <button
+            type="button"
+            className="-mr-2 rounded-md p-2 text-pf-text lg:hidden"
+            aria-expanded={open}
+            aria-controls="mobile-menu"
+            aria-label={open ? "Close menu" : "Open menu"}
+            onClick={() => setOpen((v) => !v)}
+          >
+            {open ? <X className="size-5" /> : <Menu className="size-5" />}
+          </button>
+        </div>
       </div>
 
       {open && (

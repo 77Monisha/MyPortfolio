@@ -213,6 +213,15 @@ body:has(.pf) {
   }
 }
 
+/* Header's pause button (lib/motion-pause.js): freeze the ticker where it is,
+   and drop the status dot's ping ring. */
+[data-motion="paused"] .pf-marquee-track {
+  animation-play-state: paused;
+}
+[data-motion="paused"] .pf .animate-ping {
+  display: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .pf-marquee-track {
     animation: none;
