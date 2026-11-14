@@ -272,7 +272,7 @@ export default function Projects() {
     <section
       id="work"
       aria-labelledby="work-title"
-      className="scroll-mt-20 overflow-x-clip border-b border-pf-border"
+      className="overflow-x-clip border-b border-pf-border"
     >
       <div className="mx-auto max-w-6xl px-4 py-16 md:px-8 md:py-24">
         <div className="flex flex-wrap items-end justify-between gap-4">

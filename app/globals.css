@@ -121,6 +121,16 @@
     box-sizing: border-box;
   }
 
+  /* Keep the sticky header from covering whatever scrolls into view: anchor
+     jumps and keyboard focus (WCAG 2.4.11 Focus Not Obscured). Header plus a
+     little room: 98px on / (bar + section tabs), 65px on /p1. */
+  html {
+    scroll-padding-top: 8rem;
+  }
+  html:has(.pf-pro) {
+    scroll-padding-top: 5rem;
+  }
+
   /* Smooth scrolling only for people who haven't asked to reduce motion.
      Covers <html>, which is what actually scrolls the page. */
   @media (prefers-reduced-motion: no-preference) {

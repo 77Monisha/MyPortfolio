@@ -70,7 +70,6 @@ export default function Repositories() {
     <section
       id="repositories"
       aria-labelledby="repos-title"
-      className="scroll-mt-32"
     >
       <DevSectionHeading id="repos-title" icon={BookMarked}>
         Pinned
