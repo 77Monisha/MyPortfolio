@@ -189,6 +189,13 @@ body:has(.pf) {
   outline-offset: 3px;
 }
 
+/* Sections focused by the command palette's "Jump to": no outline around
+   the whole section, focus is only moved there for Tab order and screen
+   readers. */
+.pf section[tabindex="-1"]:focus-visible {
+  outline: none;
+}
+
 /* The command palette input sits inside its own bordered field */
 .pf .pf-palette-input:focus-visible {
   outline: none;
