@@ -98,7 +98,10 @@ export default function Experience() {
 
                 <p className="font-code text-xs uppercase leading-relaxed tracking-[0.12em] text-pf-muted">
                   <time dateTime={toMonthDate(job.start)}>{job.start}</time>
-                  <span aria-label="to"> – </span>
+                  {/* aria-label is ignored on a plain span: hide the dash
+                      and give screen readers the word instead. */}
+                  <span aria-hidden> – </span>
+                  <span className="sr-only"> to </span>
                   <br className="hidden md:block" />
                   {job.end === "Present" ? (
                     job.end
