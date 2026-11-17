@@ -65,7 +65,10 @@ export default function CommitHistory() {
                 }`}
               />
               <p className="font-code text-xs text-pf-muted">
-                {job.start} → {job.end}
+                {job.start}
+                <span aria-hidden> → </span>
+                <span className="sr-only"> to </span>
+                {job.end}
                 <span aria-hidden> · </span>
                 <span className="sr-only">, </span>
                 {job.location}
