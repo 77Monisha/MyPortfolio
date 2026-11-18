@@ -11,16 +11,21 @@ function RepoCard({ project }) {
     >
       <div className="flex items-center gap-2">
         <BookMarked aria-hidden className="size-4 shrink-0 text-pf-muted" />
+        {/* The link's extra context is a description, not part of its name,
+            so the heading (and the card it labels) reads as just the name. */}
         <h3 id={`repo-${project.id}`} className="min-w-0 truncate">
           <a
             href={project.github}
             target="_blank"
             rel="noopener noreferrer"
+            aria-describedby={`repo-${project.id}-desc`}
             className="font-code text-sm font-medium text-pf-accent hover:underline"
           >
             {project.name}
-            <span className="sr-only"> source on GitHub (opens in a new tab)</span>
           </a>
+          <span id={`repo-${project.id}-desc`} hidden>
+            Source on GitHub, opens in a new tab
+          </span>
         </h3>
         <span className="ml-auto shrink-0 rounded-full border border-pf-border px-2 py-0.5 text-[11px] text-pf-muted">
           Public

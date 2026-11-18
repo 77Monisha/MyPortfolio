@@ -16,12 +16,17 @@ function shortHash(text) {
 function ProjectName({ project }) {
   if (!project.link)
     return <h4 className="text-[13px] font-medium text-pf-text">{project.name}</h4>;
+  // "Opens in a new tab" is the link's description, not part of its name, so
+  // the heading itself reads as just the project name. Hidden content is
+  // skipped when naming the heading but can still describe the link.
+  const descId = `project-${shortHash(project.name)}-desc`;
   return (
     <h4>
       <a
         href={project.link}
         target="_blank"
         rel="noopener noreferrer"
+        aria-describedby={descId}
         className="group inline-flex items-center gap-1.5 text-[13px] font-medium text-pf-accent transition-colors hover:text-pf-text"
       >
         {project.name}
@@ -29,8 +34,10 @@ function ProjectName({ project }) {
           aria-hidden
           className="size-3.5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
         />
-        <span className="sr-only">(opens in a new tab)</span>
       </a>
+      <span id={descId} hidden>
+        Opens in a new tab
+      </span>
     </h4>
   );
 }
