@@ -36,7 +36,7 @@ export function FileCard({ icon: Icon, path, meta, children, className }) {
             </span>
           ))}
         </p>
-        {meta && <p className="font-code text-[11px] text-pf-muted">{meta}</p>}
+        {meta && <p className="font-code text-xs text-pf-muted">{meta}</p>}
       </div>
       {children}
     </div>
@@ -49,7 +49,7 @@ export function TopicList({ items, label, className }) {
       {items.map((item) => (
         <li
           key={item}
-          className="rounded-full bg-pf-accent/10 px-2.5 py-1 font-code text-[11px] leading-none text-pf-accent"
+          className="rounded-full bg-pf-accent/10 px-2.5 py-1 font-code text-xs leading-none text-pf-accent"
         >
           {item}
         </li>

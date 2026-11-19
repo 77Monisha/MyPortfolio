@@ -88,7 +88,7 @@ export default function CommitHistory() {
                     <span className="font-normal text-pf-muted">· {job.company}</span>
                   </h3>
                   {(current || job.promoted) && (
-                    <span className="flex items-center gap-3 font-code text-[11px]">
+                    <span className="flex items-center gap-3 font-code text-xs">
                       {job.promoted && <span className="text-pf-accent">↑ promoted</span>}
                       {current && (
                         <span className="flex items-center gap-1.5 text-pf-green">

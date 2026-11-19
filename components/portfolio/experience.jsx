@@ -147,12 +147,12 @@ export default function Experience() {
                             <h4 className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[15px] font-medium text-pf-text">
                               {position.role}
                               {position.promoted && (
-                                <span className="rounded-full border border-pf-accent/40 bg-pf-accent/10 px-2 py-0.5 font-code text-[10px] uppercase tracking-[0.14em] text-pf-accent">
+                                <span className="rounded-full border border-pf-accent/40 bg-pf-accent/10 px-2 py-0.5 font-code text-xs uppercase tracking-[0.14em] text-pf-accent">
                                   Promoted
                                 </span>
                               )}
                             </h4>
-                            <p className="mt-0.5 font-code text-[11px] uppercase tracking-[0.12em] text-pf-muted">
+                            <p className="mt-0.5 font-code text-xs uppercase tracking-[0.12em] text-pf-muted">
                               {position.period}
                             </p>
                           </>

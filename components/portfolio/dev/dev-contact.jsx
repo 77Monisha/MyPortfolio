@@ -44,7 +44,7 @@ export default function DevContact() {
         {/* Keyboard-only hint: hidden on touch devices (no fine pointer). */}
         <p className="mt-6 hidden text-xs text-pf-muted pointer-fine:block">
           Tip: press{" "}
-          <kbd className="rounded border border-pf-border px-1.5 py-0.5 font-code text-[10px]">
+          <kbd className="rounded border border-pf-border px-1.5 py-0.5 font-code text-xs">
             /
           </kbd>{" "}
           to open the command palette and jump anywhere.

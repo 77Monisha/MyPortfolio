@@ -247,7 +247,7 @@ export function CommandPaletteProvider({ children }) {
             onKeyDown={onInputKeyDown}
             className="pf-palette-input h-12 min-w-0 flex-1 bg-transparent text-sm text-pf-text placeholder:text-pf-muted"
           />
-          <kbd className="rounded border border-pf-border px-1.5 py-0.5 font-code text-[10px] text-pf-muted">
+          <kbd className="rounded border border-pf-border px-1.5 py-0.5 font-code text-xs text-pf-muted">
             esc
           </kbd>
         </div>
@@ -263,7 +263,7 @@ export function CommandPaletteProvider({ children }) {
             <div key={group} role="group" aria-label={group}>
               <p
                 aria-hidden
-                className="px-2.5 pb-1.5 pt-3 font-code text-[10px] uppercase tracking-[0.18em] text-pf-muted"
+                className="px-2.5 pb-1.5 pt-3 font-code text-xs uppercase tracking-[0.18em] text-pf-muted"
               >
                 {group}
               </p>
@@ -340,7 +340,7 @@ export function CommandPaletteTrigger({ className }) {
       <Search aria-hidden className="size-3.5" />
       <span className="hidden md:inline">Search or jump to…</span>
       <span className="sr-only md:hidden">Open command palette</span>
-      <kbd className="hidden rounded border border-pf-border px-1.5 font-code text-[10px] md:inline">
+      <kbd className="hidden rounded border border-pf-border px-1.5 font-code text-xs md:inline">
         {mac ? "⌘K" : "Ctrl K"}
       </kbd>
     </button>

@@ -4,7 +4,7 @@ export function Eyebrow({ children, className }) {
   return (
     <p
       className={cn(
-        "font-code text-[11px] uppercase tracking-[0.22em] text-pf-muted",
+        "font-code text-xs uppercase tracking-[0.22em] text-pf-muted",
         className,
       )}
     >
@@ -29,7 +29,7 @@ export function SectionTitle({ children, className, as: Tag = "h2", ...rest }) {
 
 export function Tag({ children }) {
   return (
-    <li className="rounded-md border border-pf-border bg-pf-bg/60 px-2 py-1 font-code text-[11px] leading-none text-pf-muted">
+    <li className="rounded-md border border-pf-border bg-pf-bg/60 px-2 py-1 font-code text-xs leading-none text-pf-muted">
       {children}
     </li>
   );

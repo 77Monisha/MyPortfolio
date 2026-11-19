@@ -39,7 +39,7 @@ export default function ProfileSidebar() {
           </div>
           <span
             title="Open to work"
-            className="absolute bottom-0 right-0 flex items-center gap-1.5 rounded-full border border-pf-border bg-pf-bg px-2 py-1 font-code text-[10px] text-pf-green lg:bottom-4 lg:right-4"
+            className="absolute bottom-0 right-0 flex items-center gap-1.5 rounded-full border border-pf-border bg-pf-bg px-2 py-1 font-code text-xs text-pf-green lg:bottom-4 lg:right-4"
           >
             <span aria-hidden className="size-1.5 rounded-full bg-pf-green" />
             <span className="sr-only lg:not-sr-only">open_to_work</span>
