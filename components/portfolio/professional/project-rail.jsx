@@ -12,15 +12,21 @@ import { cn } from "@/lib/utils";
 export default function ProjectRail({ children, label }) {
   const ref = useRef(null);
   const [edges, setEdges] = useState({ start: true, end: false });
+  // Only a rail that actually scrolls sideways (lg+) needs to be a tab stop,
+  // so keyboard users can scroll it with the arrow keys. Below lg it is a
+  // plain stack and the extra stop would do nothing.
+  const [scrollable, setScrollable] = useState(false);
 
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
-    const update = () =>
+    const update = () => {
       setEdges({
         start: el.scrollLeft <= 4,
         end: el.scrollLeft + el.clientWidth >= el.scrollWidth - 4,
       });
+      setScrollable(el.scrollWidth > el.clientWidth + 4);
+    };
     update();
     el.addEventListener("scroll", update, { passive: true });
     const ro = new ResizeObserver(update);
@@ -91,7 +97,7 @@ export default function ProjectRail({ children, label }) {
           ref={ref}
           role="region"
           aria-label={label}
-          tabIndex={0}
+          tabIndex={scrollable ? 0 : undefined}
           className={cn(
             "grid gap-5",
             "lg:-my-2 lg:flex lg:snap-x lg:snap-mandatory lg:overflow-x-auto lg:py-2 lg:pr-(--pf-bleed) lg:[scrollbar-width:none] lg:[&::-webkit-scrollbar]:hidden",
