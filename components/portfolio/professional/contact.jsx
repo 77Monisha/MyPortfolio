@@ -52,7 +52,12 @@ export default function Contact() {
           <ButtonLink href={PROFILE.github} icon={FaGithub} external>
             GitHub
           </ButtonLink>
-          <ButtonLink href={PROFILE.resume} icon={Download} download>
+          <ButtonLink
+            href={PROFILE.resume}
+            icon={Download}
+            download
+            meta={PROFILE.resumeInfo}
+          >
             Resume
           </ButtonLink>
         </div>

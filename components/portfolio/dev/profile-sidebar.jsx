@@ -68,7 +68,13 @@ export default function ProfileSidebar() {
       </p>
 
       <div className="grid gap-2">
-        <ButtonLink href={PROFILE.resume} variant="primary" icon={Download} download>
+        <ButtonLink
+          href={PROFILE.resume}
+          variant="primary"
+          icon={Download}
+          download
+          meta={PROFILE.resumeInfo}
+        >
           Download resume
         </ButtonLink>
         <ButtonLink href={PROFILE.github} icon={FaGithub} external>

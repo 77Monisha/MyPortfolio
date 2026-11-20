@@ -60,6 +60,7 @@ export default function SiteHeader() {
               external
             >
               Resume
+              <span className="sr-only">({PROFILE.resumeInfo})</span>
             </ButtonLink>
           </div>
 
@@ -117,6 +118,7 @@ export default function SiteHeader() {
             variant="primary"
             icon={ArrowUpRight}
             external
+            meta={PROFILE.resumeInfo}
             className="mt-5 w-full"
           >
             Resume

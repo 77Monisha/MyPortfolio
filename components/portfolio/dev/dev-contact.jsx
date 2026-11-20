@@ -6,7 +6,13 @@ const CHANNELS = [
   { key: "email", label: PROFILE.email, href: `mailto:${PROFILE.email}` },
   { key: "linkedin", label: "in/monisha-chaurasia", href: PROFILE.linkedin, external: true },
   { key: "github", label: `@${PROFILE.handle}`, href: PROFILE.github, external: true },
-  { key: "resume", label: PROFILE.resume.split("/").pop(), href: PROFILE.resume, download: true },
+  {
+    key: "resume",
+    label: PROFILE.resume.split("/").pop(),
+    meta: PROFILE.resumeInfo,
+    href: PROFILE.resume,
+    download: true,
+  },
 ];
 
 export default function DevContact() {
@@ -34,6 +40,7 @@ export default function DevContact() {
                   className="break-all text-pf-text underline decoration-pf-border underline-offset-4 transition-colors hover:decoration-pf-accent"
                 >
                   {c.label}
+                  {c.meta && <span className="text-pf-muted"> ({c.meta})</span>}
                   {c.external && <span className="sr-only"> (opens in a new tab)</span>}
                 </a>
               </dd>

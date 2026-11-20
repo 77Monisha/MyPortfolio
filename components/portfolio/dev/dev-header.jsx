@@ -77,6 +77,7 @@ export default function DevHeader() {
             className="hidden md:inline-flex"
           >
             Resume
+            <span className="sr-only">({PROFILE.resumeInfo})</span>
           </ButtonLink>
         </div>
       </div>
