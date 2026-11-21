@@ -9,12 +9,24 @@ import { ViewToggle } from "../view-mode";
 import { CommandPaletteTrigger } from "./command-palette";
 import { DEV_SECTIONS } from "./sections";
 
-// Highlights the tab for whichever section sits in the top band of the viewport.
+// Highlights the tab for whichever section sits in the top band of the
+// viewport, or the last section (Contact) once the page is scrolled to the
+// bottom: the page is too short for Contact to ever reach the top band.
 function useActiveSection() {
   const [active, setActive] = useState(DEV_SECTIONS[0].id);
 
   useEffect(() => {
     const visible = new Set();
+    const pick = () => {
+      const atBottom =
+        window.innerHeight + window.scrollY >=
+        document.documentElement.scrollHeight - 4;
+      const current = atBottom
+        ? DEV_SECTIONS.at(-1)
+        : DEV_SECTIONS.find((s) => visible.has(s.id));
+      if (current) setActive(current.id);
+    };
+
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) =>
@@ -22,13 +34,7 @@ function useActiveSection() {
             ? visible.add(entry.target.id)
             : visible.delete(entry.target.id),
         );
-        const atBottom =
-          window.innerHeight + window.scrollY >=
-          document.documentElement.scrollHeight - 4;
-        const current = atBottom
-          ? DEV_SECTIONS.at(-1)
-          : DEV_SECTIONS.find((s) => visible.has(s.id));
-        if (current) setActive(current.id);
+        pick();
       },
       { rootMargin: "-120px 0px -55% 0px" },
     );
@@ -36,7 +42,21 @@ function useActiveSection() {
       const el = document.getElementById(id);
       if (el) observer.observe(el);
     });
-    return () => observer.disconnect();
+
+    // Reaching (or leaving) the bottom doesn't move any section across the
+    // observer's band, so re-check on scroll too, once per frame.
+    let frame = 0;
+    const onScroll = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(pick);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("scroll", onScroll);
+      cancelAnimationFrame(frame);
+    };
   }, []);
 
   return active;
