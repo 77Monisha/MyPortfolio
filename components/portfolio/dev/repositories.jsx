@@ -12,8 +12,9 @@ function RepoCard({ project }) {
       <div className="flex items-center gap-2">
         <BookMarked aria-hidden className="size-4 shrink-0 text-pf-muted" />
         {/* The link's extra context is a description, not part of its name,
-            so the heading (and the card it labels) reads as just the name. */}
-        <h3 id={`repo-${project.id}`} className="min-w-0 truncate">
+            so the heading (and the card it labels) reads as just the name.
+            Wraps rather than truncating, so enlarged text isn't cut off. */}
+        <h3 id={`repo-${project.id}`} className="min-w-0 [overflow-wrap:anywhere]">
           <a
             href={project.github}
             target="_blank"
@@ -80,7 +81,7 @@ export default function Repositories() {
         Pinned
       </DevSectionHeading>
 
-      <ul className="mt-4 grid gap-4 md:grid-cols-2">
+      <ul className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2">
         {repos.map((project) => (
           <li key={project.id}>
             <RepoCard project={project} />

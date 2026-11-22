@@ -78,8 +78,10 @@ export default function DevHeader() {
           >
             MC
           </span>
-          <span className="truncate text-pf-muted">
+          {/* Wraps (at the slash) rather than truncating with enlarged text. */}
+          <span className="min-w-0 leading-tight text-pf-muted [overflow-wrap:anywhere]">
             {PROFILE.handle}
+            <wbr />
             <span aria-hidden className="px-1.5">/</span>
             <span className="text-pf-text">portfolio</span>
           </span>

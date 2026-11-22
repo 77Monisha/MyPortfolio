@@ -72,7 +72,7 @@ export function ButtonLink({
       href={href}
       {...(external && { target: "_blank", rel: "noopener noreferrer" })}
       className={cn(
-        "group inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg border font-medium transition-colors duration-200",
+        "group inline-flex items-center justify-center gap-2 rounded-lg border text-center font-medium transition-colors duration-200",
         size === "sm" ? "px-3 py-1.5 text-xs" : "px-5 py-3 text-sm",
         BUTTON_VARIANTS[variant],
         className,

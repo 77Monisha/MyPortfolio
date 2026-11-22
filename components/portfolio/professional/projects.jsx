@@ -158,7 +158,7 @@ function ProjectCard({ project }) {
       <div className="relative flex flex-col gap-4 sm:grid sm:grid-cols-[1fr_auto] sm:gap-x-6 sm:gap-y-2">
         <div
           data-pixel-clear
-          className="order-1 flex items-center gap-3 sm:order-none sm:col-start-1 sm:row-start-1"
+          className="order-1 flex flex-wrap items-center gap-3 sm:order-none sm:col-start-1 sm:row-start-1"
         >
           <span className="rounded-md border border-pf-border px-1.5 py-0.5 font-code text-xs text-pf-muted">
             {project.index}
