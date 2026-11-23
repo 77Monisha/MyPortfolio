@@ -37,10 +37,15 @@ export default function DevContact() {
                   href={c.href}
                   {...(c.external && { target: "_blank", rel: "noopener noreferrer" })}
                   {...(c.download && { download: true })}
-                  className="break-all text-pf-text underline decoration-pf-border underline-offset-4 transition-colors hover:decoration-pf-accent"
+                  className="text-pf-text underline [overflow-wrap:anywhere] decoration-pf-border underline-offset-4 transition-colors hover:decoration-pf-accent"
                 >
                   {c.label}
-                  {c.meta && <span className="text-pf-muted"> ({c.meta})</span>}
+                  {c.meta && (
+                    <>
+                      {" "}
+                      <span className="whitespace-nowrap text-pf-muted">({c.meta})</span>
+                    </>
+                  )}
                   {c.external && <span className="sr-only"> (opens in a new tab)</span>}
                 </a>
               </dd>
