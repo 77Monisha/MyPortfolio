@@ -333,7 +333,7 @@ export function CommandPaletteTrigger({ className }) {
       aria-haspopup="dialog"
       aria-keyshortcuts="Meta+K Control+K /"
       className={cn(
-        "flex items-center gap-2 rounded-lg border border-pf-border bg-pf-bg px-2.5 py-1.5 text-xs text-pf-muted transition-colors hover:border-pf-muted hover:text-pf-text",
+        "pf-tap flex items-center gap-2 rounded-lg border border-pf-border bg-pf-bg px-2.5 py-1.5 text-xs text-pf-muted transition-colors hover:border-pf-muted hover:text-pf-text",
         className,
       )}
     >

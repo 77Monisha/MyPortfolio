@@ -25,7 +25,7 @@ function ProjectList({ projects }) {
               href={project.link}
               target="_blank"
               rel="noopener noreferrer"
-              className="group inline-flex items-center gap-1.5 text-sm font-medium text-pf-accent transition-colors hover:text-pf-text"
+              className="pf-tap group inline-flex items-center gap-1.5 text-sm font-medium text-pf-accent transition-colors hover:text-pf-text"
             >
               {project.name}
               <ArrowUpRight

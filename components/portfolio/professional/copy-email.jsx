@@ -40,7 +40,7 @@ export default function CopyEmail({ email, className }) {
       title={copied ? "Copied" : "Copy email"}
       onClick={async () => setCopied(await copyText(email))}
       className={cn(
-        "group inline-flex items-center gap-2 rounded-md px-2 py-1 font-code text-xs text-pf-muted transition-colors hover:text-pf-text",
+        "pf-tap group inline-flex items-center gap-2 rounded-md px-2 py-1 font-code text-xs text-pf-muted transition-colors hover:text-pf-text",
         className,
       )}
     >

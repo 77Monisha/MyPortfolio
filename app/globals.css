@@ -196,6 +196,24 @@ body:has(.pf) {
   outline: none;
 }
 
+/* Touch screens: grow small links and buttons to a 44x44px tap area (Apple
+   and Google's recommended minimum) with an invisible layer centred on them.
+   Nothing visible changes, and mouse users are unaffected. */
+@media (pointer: coarse) {
+  .pf-tap {
+    position: relative;
+  }
+  .pf-tap::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: max(100%, 44px);
+    height: max(100%, 44px);
+    translate: -50% -50%;
+  }
+}
+
 /* The command palette input sits inside its own bordered field */
 .pf .pf-palette-input:focus-visible {
   outline: none;

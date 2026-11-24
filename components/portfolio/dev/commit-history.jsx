@@ -27,7 +27,7 @@ function ProjectName({ project }) {
         target="_blank"
         rel="noopener noreferrer"
         aria-describedby={descId}
-        className="group inline-flex items-center gap-1.5 text-[13px] font-medium text-pf-accent transition-colors hover:text-pf-text"
+        className="pf-tap group inline-flex items-center gap-1.5 text-[13px] font-medium text-pf-accent transition-colors hover:text-pf-text"
       >
         {project.name}
         <ArrowUpRight

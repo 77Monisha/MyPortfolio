@@ -10,7 +10,7 @@ const TONES = {
   orange: "bg-pf-orange",
 };
 
-const LINK_CLASS = "transition-colors hover:text-pf-text hover:underline";
+const LINK_CLASS = "pf-tap transition-colors hover:text-pf-text hover:underline";
 
 function SidebarBlock({ title, children }) {
   return (
@@ -96,7 +96,9 @@ export default function ProfileSidebar() {
         ))}
       </dl>
 
-      <ul className="space-y-2.5 text-[13px] text-pf-muted">
+      {/* Wider spacing on touch screens keeps each link's 44px tap area
+          (pf-tap) from overlapping the next. */}
+      <ul className="space-y-2.5 text-[13px] text-pf-muted pointer-coarse:space-y-6">
         <li className="flex items-center gap-2.5">
           <Building2 aria-hidden className="size-4 shrink-0" />
           {current.company}
@@ -107,7 +109,7 @@ export default function ProfileSidebar() {
         </li>
         <li className="flex items-center gap-2.5">
           <Mail aria-hidden className="size-4 shrink-0" />
-          <a href={`mailto:${PROFILE.email}`} className={`truncate ${LINK_CLASS}`}>
+          <a href={`mailto:${PROFILE.email}`} className={`min-w-0 [overflow-wrap:anywhere] ${LINK_CLASS}`}>
             {PROFILE.email}
           </a>
         </li>

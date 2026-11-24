@@ -70,7 +70,7 @@ export default function DevHeader() {
       <div className="mx-auto flex h-14 max-w-6xl items-center gap-3 px-4 md:px-8">
         <a
           href="#overview"
-          className="flex min-w-0 items-center gap-2.5 font-code text-[13px]"
+          className="pf-tap flex min-w-0 items-center gap-2.5 font-code text-[13px]"
         >
           <span
             aria-hidden
@@ -114,7 +114,9 @@ export default function DevHeader() {
                   href={`#${id}`}
                   aria-current={current ? "location" : undefined}
                   className={cn(
-                    "flex items-center gap-2 whitespace-nowrap border-b-2 px-3 py-2.5 text-[13px] transition-colors",
+                    // Tabs sit in a scrolling strip that would clip pf-tap, so they
+                    // grow with padding instead on touch screens (44px tall).
+                    "flex items-center gap-2 whitespace-nowrap border-b-2 px-3 py-2.5 text-[13px] transition-colors pointer-coarse:py-3",
                     current
                       ? "border-pf-orange text-pf-text"
                       : "border-transparent text-pf-muted hover:text-pf-text",
