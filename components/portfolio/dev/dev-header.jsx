@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight } from "lucide-react";
 import { PROFILE } from "@/lib/portfolio-data";
 import { cn } from "@/lib/utils";
@@ -62,8 +62,63 @@ function useActiveSection() {
   return active;
 }
 
+// Width of the edge fades on the section tab strip.
+const FADE = 40;
+
+// The section tab strip scrolls sideways on narrow screens. Fade whichever
+// edge has more tabs beyond it, so a cut-off tab reads as "more this way",
+// and keep the active tab scrolled into view as the page moves.
+function useTabStrip(active) {
+  const ref = useRef(null);
+  const [more, setMore] = useState({ start: false, end: false });
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const update = () =>
+      setMore({
+        start: el.scrollLeft > 4,
+        end: el.scrollLeft + el.clientWidth < el.scrollWidth - 4,
+      });
+    update();
+    el.addEventListener("scroll", update, { passive: true });
+    const ro = new ResizeObserver(update);
+    ro.observe(el);
+    return () => {
+      el.removeEventListener("scroll", update);
+      ro.disconnect();
+    };
+  }, []);
+
+  useEffect(() => {
+    const el = ref.current;
+    const tab = el?.querySelector('[aria-current="location"]');
+    if (!el || !tab) return;
+    // Bring the whole tab clear of the fades, scrolling as little as possible.
+    const left = tab.offsetLeft - FADE;
+    const right = tab.offsetLeft + tab.offsetWidth + FADE - el.clientWidth;
+    const target =
+      el.scrollLeft > left ? left : el.scrollLeft < right ? right : null;
+    if (target === null) return;
+    const reduce = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+    el.scrollTo({ left: target, behavior: reduce ? "auto" : "smooth" });
+  }, [active]);
+
+  const stops = [
+    more.start ? `transparent, #000 ${FADE}px` : "#000",
+    more.end ? `#000 calc(100% - ${FADE}px), transparent` : "#000",
+  ].join(", ");
+  const mask =
+    more.start || more.end ? `linear-gradient(to right, ${stops})` : undefined;
+
+  return [ref, { maskImage: mask, WebkitMaskImage: mask }];
+}
+
 export default function DevHeader() {
   const active = useActiveSection();
+  const [stripRef, stripStyle] = useTabStrip(active);
 
   return (
     <header className="sticky top-0 z-50 border-b border-pf-border bg-pf-surface/90 backdrop-blur-md">
@@ -105,7 +160,11 @@ export default function DevHeader() {
       </div>
 
       <nav aria-label="Sections" className="mx-auto max-w-6xl px-2 md:px-6">
-        <ul className="-mb-px flex overflow-x-auto [scrollbar-width:none]">
+        <ul
+          ref={stripRef}
+          style={stripStyle}
+          className="-mb-px flex overflow-x-auto [scrollbar-width:none]"
+        >
           {DEV_SECTIONS.map(({ id, label, icon: Icon, count }) => {
             const current = active === id;
             return (
