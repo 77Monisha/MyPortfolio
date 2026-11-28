@@ -121,7 +121,10 @@ export default function DevHeader() {
   const [stripRef, stripStyle] = useTabStrip(active);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-pf-border bg-pf-surface/90 backdrop-blur-md">
+    // On short screens (phones in landscape) the header sticks 3.5rem above
+    // the top, so the bar row scrolls away and only the section tabs stay
+    // pinned (about 12% of the screen instead of over 25%).
+    <header className="sticky top-0 z-50 border-b border-pf-border bg-pf-surface/90 backdrop-blur-md [@media(max-height:30rem)]:-top-14">
       <div className="mx-auto flex h-14 max-w-6xl items-center gap-3 px-4 md:px-8">
         <a
           href="#overview"
