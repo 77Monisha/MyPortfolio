@@ -41,7 +41,7 @@ function Period({ text }) {
 
 function ProjectList({ projects }) {
   return (
-    <ul className="mt-3 space-y-4">
+    <ul className="mt-4 space-y-6">
       {projects.map((project) => (
         <li key={project.name}>
           {project.link ? (
@@ -65,7 +65,7 @@ function ProjectList({ projects }) {
           ) : (
             <p className="text-sm font-medium text-pf-accent">{project.name}</p>
           )}
-          <ul className="mt-1.5 space-y-1.5">
+          <ul className="mt-2.5 space-y-2.5">
             {project.highlights.map((point) => (
               <li
                 key={point}
@@ -110,7 +110,7 @@ export default function Experience() {
             return (
               <li
                 key={job.company}
-                className="relative grid gap-x-8 pb-12 pl-8 last:pb-0 md:grid-cols-[7rem_1fr] md:pl-0"
+                className="relative grid gap-x-8 pb-16 pl-8 last:pb-0 md:grid-cols-[7rem_1fr] md:pl-0"
               >
                 {/* Timeline rail + dot. Rail sits left on mobile, between columns on desktop. */}
                 {i < P1_EXPERIENCE.length - 1 && (
@@ -151,7 +151,7 @@ export default function Experience() {
                       {job.positions[0].role}
                     </p>
                   )}
-                  <p className="mt-2 font-display text-[17px] italic text-pf-text/85">
+                  <p className="mt-3 font-display text-[17px] italic text-pf-text/85">
                     {job.tagline}
                   </p>
 
@@ -161,7 +161,7 @@ export default function Experience() {
                     className={
                       single
                         ? "mt-1"
-                        : "relative mt-5 space-y-7 border-l border-pf-border/70 pl-5"
+                        : "relative mt-6 space-y-10 border-l border-pf-border/70 pl-5"
                     }
                   >
                     {job.positions.map((position) => (
@@ -172,15 +172,20 @@ export default function Experience() {
                               aria-hidden
                               className={`absolute -left-6 top-1.5 size-[7px] rounded-full ${position.promoted ? "bg-pf-accent" : "bg-pf-muted"}`}
                             />
-                            <h4 className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[15px] font-medium text-pf-text">
-                              {position.role}
-                              {position.promoted && (
-                                <span className="rounded-full border border-pf-accent/40 bg-pf-accent/10 px-2 py-0.5 font-code text-xs uppercase tracking-[0.14em] text-pf-accent">
-                                  Promoted
-                                </span>
-                              )}
+                            <h4 className="text-[15px] font-medium leading-snug text-pf-text">
+                              {/* The last word and the badge never separate, so
+                                  the badge can't wrap onto a line of its own. */}
+                              {position.role.slice(0, position.role.lastIndexOf(" ") + 1)}
+                              <span className="whitespace-nowrap">
+                                {position.role.slice(position.role.lastIndexOf(" ") + 1)}
+                                {position.promoted && (
+                                  <span className="ml-2.5 inline-block rounded-full border border-pf-accent/40 bg-pf-accent/10 px-2 py-0.5 align-middle font-code text-xs uppercase tracking-[0.14em] text-pf-accent">
+                                    Promoted
+                                  </span>
+                                )}
+                              </span>
                             </h4>
-                            <p className="mt-0.5 font-code text-xs uppercase tracking-[0.12em] text-pf-muted">
+                            <p className="mt-1.5 font-code text-xs uppercase tracking-[0.12em] text-pf-muted">
                               <Period text={position.period} />
                             </p>
                           </>
@@ -194,7 +199,7 @@ export default function Experience() {
                     <TagList
                       items={job.tech}
                       label={`Technologies used at ${job.company}`}
-                      className="mt-6"
+                      className="mt-8"
                     />
                   )}
                 </div>
