@@ -5,11 +5,16 @@ import "@fontsource-variable/lora/wght.css";
 import "@fontsource-variable/lora/wght-italic.css";
 import "@fontsource-variable/dm-sans/wght.css";
 import "./globals.css";
+import { SITE_URL, pageMetadata } from "@/lib/site";
 
 export const metadata = {
-  title: "Monisha Chaurasia | Software Engineer Portfolio",
-  description:
-    "Software Engineer building scalable, accessible, production-ready web applications with React and Next.js.",
+  metadataBase: new URL(SITE_URL),
+  ...pageMetadata({
+    title: "Monisha Chaurasia | Software Engineer Portfolio",
+    description:
+      "Software Engineer building scalable, accessible, production-ready web applications with React and Next.js.",
+    path: "/",
+  }),
   // public/favicon.ico holds PNG data, so declare the type for browsers.
   icons: { icon: { url: "/favicon.ico", type: "image/png" } },
 };
