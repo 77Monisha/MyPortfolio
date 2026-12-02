@@ -121,7 +121,14 @@
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    scroll-behavior: smooth;
+  }
+
+  /* Smooth scrolling only for people who haven't asked to reduce motion.
+     Covers <html>, which is what actually scrolls the page. */
+  @media (prefers-reduced-motion: no-preference) {
+    * {
+      scroll-behavior: smooth;
+    }
   }
 }
 /* ── Portfolio design system (/, /p1) ── */
@@ -210,6 +217,5 @@ body:has(.pf) {
   }
   .pf * {
     transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
   }
 }
