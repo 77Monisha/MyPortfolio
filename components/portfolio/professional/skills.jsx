@@ -1,21 +1,10 @@
-import { ICON_MAP } from "@/lib/data";
 import { P1_SKILL_GROUPS } from "@/lib/portfolio-data";
 import { Eyebrow, SectionTitle } from "../primitives";
 import { SKILL_ICONS } from "../skills";
 
-// /p1's icon set first; the home page's map covers the rest (Tailwind, SCSS…).
 function SkillIcon({ icon, className }) {
   const Icon = SKILL_ICONS[icon];
-  if (Icon) return <Icon aria-hidden className={className} />;
-  if (!ICON_MAP[icon]) return null;
-  return (
-    <span
-      aria-hidden
-      className={`grid place-items-center [&>svg]:size-full ${className}`}
-    >
-      {ICON_MAP[icon]}
-    </span>
-  );
+  return Icon ? <Icon aria-hidden className={className} /> : null;
 }
 
 // Brand tints for the icons. Marks that are black in their brand (Next.js,
