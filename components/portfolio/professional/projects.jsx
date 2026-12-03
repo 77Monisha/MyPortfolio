@@ -1,6 +1,11 @@
 import { ArrowUpRight, BellRing } from "lucide-react";
 import { FaGithub } from "react-icons/fa6";
-import { PROFILE, PROJECTS, SIDE_PROJECTS } from "@/lib/portfolio-data";
+import {
+  P1_PROJECTS,
+  PROFILE,
+  PROJECTS,
+  SIDE_PROJECTS,
+} from "@/lib/portfolio-data";
 import { Eyebrow, RichText, SectionTitle, TagList } from "../primitives";
 import PixelField from "./pixel-field";
 import ProjectRail from "./project-rail";
@@ -118,58 +123,15 @@ const CARD_HAZE = {
   default: "",
 };
 
-// /p1's project copy, checked against each project's public showcase README.
-// Links come from the shared portfolio data so they stay in one place.
+// Card copy lives in P1_PROJECTS; links come from PROJECTS / SIDE_PROJECTS so
+// they stay in one place.
 const LINKS = Object.fromEntries(
   [...PROJECTS, ...SIDE_PROJECTS].map((p) => [
     p.id,
     { live: p.live, github: p.github },
   ]),
 );
-const CARDS = [
-  {
-    id: "fixmytree",
-    name: "FixMyTree",
-    purpose:
-      "AI-powered website accessibility scanner that helps developers identify and prioritize WCAG issues.",
-    description:
-      "Scans public web pages in a real browser using Playwright and axe-core, then groups accessibility violations by severity and affected element. Provides accessibility scoring, scan history, and Gemini-powered remediation suggestions, with PDF reporting.",
-    challenge:
-      "Auditing fully rendered pages in headless Chromium rather than relying on static HTML.",
-    // highlights: [
-    //   "Severity-based issue triage and scan history across projects and pages.",
-    //   "AI-generated remediation suggestions with structured responses and user-scoped data.",
-    // ],
-    tech: ["Next.js", "Playwright", "axe-core", "Supabase", "Gemini API"],
-    visual: "accessibility",
-  },
-  {
-    id: "priceping",
-    name: "PricePing",
-    purpose:
-      "Product price monitoring that helps users identify worthwhile deals without repeatedly checking stores.",
-    description:
-      "Tracks products from their URLs, extracts price and variant information, and records price history. Scheduled checks evaluate target price, tolerance, stock, and variant availability before sending email alerts.",
-    challenge:
-      "Determining when a price change warrants an alert using target-price, tolerance, and variant-availability rules.",
-    // highlights: [
-    //   "Variant-aware monitoring with price history and product filtering.",
-    //   "Automated email alerts and user-level data isolation.",
-    // ],
-    tech: ["Next.js", "Supabase", "Firecrawl", "PostgreSQL", "Resend"],
-    visual: "price",
-  },
-  {
-    // Secondary project: smaller title, no challenge or highlights.
-    id: "scalable-toast",
-    name: "Scalable Toast",
-    secondary: true,
-    purpose: "Reusable React notification component.",
-    description:
-      "Multiple variants, configurable messages and auto-dismiss, with each variant shipped as an interactive Storybook story.",
-    tech: ["React", "Storybook", "Vite"],
-  },
-].map((card, i) => ({
+const CARDS = P1_PROJECTS.map((card, i) => ({
   ...card,
   ...LINKS[card.id],
   index: String(i + 1).padStart(2, "0"),
