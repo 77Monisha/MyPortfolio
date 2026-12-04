@@ -20,7 +20,7 @@ function Line({ number, indent, children }) {
       <span className="w-10 shrink-0 select-none pr-4 text-right text-pf-muted/50">
         {number}
       </span>
-      <code className={`min-w-0 flex-1 whitespace-pre-wrap ${indent ? "pl-[2ch]" : ""}`}>
+      <code className={`min-w-0 flex-1 whitespace-pre sm:whitespace-pre-wrap ${indent ? "pl-[2ch]" : ""}`}>
         {children}
       </code>
     </div>
@@ -44,7 +44,10 @@ export default function SkillsFile() {
         className="mt-4"
       >
         {/* Visual file view; the list below carries the same content for screen readers. */}
-        <div aria-hidden className="py-4 font-code text-[13px] leading-7">
+        {/* On phones each line stays whole and the file scrolls sideways, like
+            a code viewer; from sm up there is room, so long lines wrap. */}
+        <div aria-hidden className="overflow-x-auto">
+        <div className="w-max min-w-full py-4 font-code text-[13px] leading-7 sm:w-auto">
           <Line number={1}>
             <Punct>{"{"}</Punct>
           </Line>
@@ -64,6 +67,7 @@ export default function SkillsFile() {
           <Line number={lineCount}>
             <Punct>{"}"}</Punct>
           </Line>
+        </div>
         </div>
 
         <ul className="sr-only">
