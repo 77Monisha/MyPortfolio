@@ -34,7 +34,9 @@ export default function Contact() {
           </WaterReflection>
         </div>
 
-        <p className="mt-6 max-w-md text-base leading-relaxed text-pf-muted">
+        {/* The dark halo (isolate keeps it above the glyphs, below the text)
+            hides the code symbols so the paragraph reads cleanly. */}
+        <p className="relative isolate mt-6 max-w-md text-base leading-relaxed text-pf-muted before:absolute before:-inset-x-8 before:-inset-y-5 before:-z-10 before:bg-[radial-gradient(ellipse_closest-side,rgb(11_11_11)_55%,transparent)] before:content-['']">
           I&apos;m open to Software Engineering opportunities - full-time roles
           or just a chat. Feel free to reach out.
         </p>
