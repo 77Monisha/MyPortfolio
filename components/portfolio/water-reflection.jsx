@@ -1,11 +1,13 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { isMotionPaused, onMotionChange } from "@/lib/motion-pause";
 import { cn } from "@/lib/utils";
 
 /**
  * Renders a heading with a rippling water reflection of its last line below.
- * The ripple only animates while on screen and when motion is allowed;
+ * The ripple only animates while on screen, when motion is allowed and when
+ * animations aren't paused (lib/motion-pause.js);
  * otherwise the reflection stays as a static, softly distorted mirror.
  */
 export default function WaterReflection({
@@ -22,7 +24,8 @@ export default function WaterReflection({
     if (!el) return;
     const motion = window.matchMedia("(prefers-reduced-motion: no-preference)");
     let visible = false;
-    const sync = () => setAnimate(visible && motion.matches);
+    const sync = () =>
+      setAnimate(visible && motion.matches && !isMotionPaused());
 
     const io = new IntersectionObserver(([entry]) => {
       visible = entry.isIntersecting;
@@ -30,8 +33,10 @@ export default function WaterReflection({
     });
     io.observe(el);
     motion.addEventListener("change", sync);
+    const offMotion = onMotionChange(sync);
     return () => {
       io.disconnect();
+      offMotion();
       motion.removeEventListener("change", sync);
     };
   }, []);

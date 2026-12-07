@@ -1,7 +1,8 @@
 import { MARQUEE_WORDS } from "@/lib/portfolio-data";
 
 // Slow editorial ticker between sections. Purely decorative; stops under
-// prefers-reduced-motion (see .pf-marquee-track in globals.css).
+// prefers-reduced-motion and when animations are paused from the header
+// (see .pf-marquee-track in globals.css).
 export default function Marquee() {
   const row = (
     <ul className="flex shrink-0 items-center gap-10 pr-10">

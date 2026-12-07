@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { isMotionPaused, onMotionChange } from "@/lib/motion-pause";
 import { cn } from "@/lib/utils";
 import { SYMBOLS } from "../code-symbol-field";
 import { valueNoise } from "./noise";
@@ -23,7 +24,8 @@ const styles = (rgb, max) =>
  * Drifting field of code glyphs, after dovetail.com's hero: clusters of
  * characters fade in and out as a slow noise field moves across the grid,
  * glyphs flicker, and the area under the cursor scrambles and brightens.
- * Pauses off-screen; renders a single still frame for reduced motion.
+ * Pauses off-screen and when animations are paused (lib/motion-pause.js);
+ * renders a single still frame for reduced motion.
  */
 export default function GlyphField({ className, seed = 3 }) {
   const ref = useRef(null);
@@ -48,6 +50,7 @@ export default function GlyphField({ className, seed = 3 }) {
     let frame = 0;
     let last = 0;
     let disposed = false;
+    let visible = false;
     const font = `11px ${getComputedStyle(canvas).fontFamily}`;
 
     const randomGlyph = () => Math.floor(Math.random() * SYMBOLS.length);
@@ -127,10 +130,14 @@ export default function GlyphField({ className, seed = 3 }) {
       draw(performance.now());
     });
 
-    const io = new IntersectionObserver(([entry]) =>
-      entry.isIntersecting ? start() : stop(),
-    );
+    // Runs only while on screen and not paused; a pause keeps the last frame.
+    const sync = () => (visible && !isMotionPaused() ? start() : stop());
+    const io = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      sync();
+    });
     io.observe(canvas);
+    const offMotion = onMotionChange(sync);
 
     const onMove = (e) => {
       const rect = canvas.getBoundingClientRect();
@@ -149,6 +156,7 @@ export default function GlyphField({ className, seed = 3 }) {
       stop();
       ro.disconnect();
       io.disconnect();
+      offMotion();
       host.removeEventListener("pointermove", onMove);
       host.removeEventListener("pointerleave", onLeave);
     };
