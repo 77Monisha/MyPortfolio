@@ -152,12 +152,6 @@
   --font-code: var(--font-jetbrains), ui-monospace, monospace;
 }
 
-/* Self-hosted font families (Fontsource) behind the font variables. */
-.site-fonts {
-  --font-serif: "Lora Variable", ui-serif, Georgia, serif;
-  --font-sans: "DM Sans Variable", ui-sans-serif, system-ui, sans-serif;
-}
-
 .pf-fonts {
   --font-playfair: "Playfair Display Variable";
   --font-inter: "Inter Variable";

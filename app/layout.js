@@ -1,9 +1,4 @@
 import { ThemeProvider } from "@/components/theme-provider";
-// Self-hosted (see lib/portfolio-fonts.js for why not next/font/google);
-// `.site-fonts` in globals.css sets --font-serif / --font-sans.
-import "@fontsource-variable/lora/wght.css";
-import "@fontsource-variable/lora/wght-italic.css";
-import "@fontsource-variable/dm-sans/wght.css";
 import "./globals.css";
 import { SITE_URL, pageMetadata } from "@/lib/site";
 
@@ -28,7 +23,7 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en" suppressHydrationWarning>
       <head />
-      <body className="site-fonts font-sans">
+      <body className="font-sans">
         <ThemeProvider
           attribute="class"
           defaultTheme="system"
