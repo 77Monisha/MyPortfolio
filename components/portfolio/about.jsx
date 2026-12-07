@@ -12,7 +12,7 @@ export default function About() {
     <section
       id="about"
       aria-labelledby="about-title"
-      className="scroll-mt-20 border-b border-pf-border"
+      className="border-b border-pf-border"
     >
       <div className="mx-auto grid max-w-6xl gap-10 px-4 py-16 md:px-8 md:py-24 lg:grid-cols-[1fr_2fr]">
         <div>

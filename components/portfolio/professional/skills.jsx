@@ -55,7 +55,7 @@ export default function Skills() {
     <section
       id="skills"
       aria-labelledby="skills-title"
-      className="scroll-mt-20 border-b border-pf-border"
+      className="border-b border-pf-border"
     >
       <div className="mx-auto grid max-w-6xl gap-10 px-4 py-16 md:px-8 md:py-24 xl:grid-cols-[auto_1fr] xl:gap-14">
         <div>

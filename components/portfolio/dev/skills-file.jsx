@@ -32,7 +32,7 @@ export default function SkillsFile() {
   const lineCount = SKILL_GROUPS.length + 2;
 
   return (
-    <section id="skills" aria-labelledby="skills-title" className="scroll-mt-32">
+    <section id="skills" aria-labelledby="skills-title">
       <DevSectionHeading id="skills-title" icon={Braces}>
         Skills
       </DevSectionHeading>

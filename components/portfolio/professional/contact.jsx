@@ -13,7 +13,7 @@ export default function Contact() {
     <section
       id="contact"
       aria-labelledby="contact-title"
-      className="relative scroll-mt-20 overflow-hidden border-b border-pf-border"
+      className="relative overflow-hidden border-b border-pf-border"
     >
       <GlyphField className="inset-0 mask-[radial-gradient(ellipse_75%_80%_at_50%_40%,black_35%,transparent_85%)]" />
       {/* Keeps the glyphs behind the heading but quiet behind body copy and buttons. */}

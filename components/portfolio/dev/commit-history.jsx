@@ -40,7 +40,6 @@ export default function CommitHistory() {
     <section
       id="experience"
       aria-labelledby="experience-title"
-      className="scroll-mt-32"
     >
       <DevSectionHeading id="experience-title" icon={GitCommitHorizontal}>
         Experience

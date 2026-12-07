@@ -11,7 +11,7 @@ const CHANNELS = [
 
 export default function DevContact() {
   return (
-    <section id="contact" aria-labelledby="contact-title" className="scroll-mt-32">
+    <section id="contact" aria-labelledby="contact-title">
       <DevSectionHeading id="contact-title" icon={SquareTerminal}>
         Contact
       </DevSectionHeading>

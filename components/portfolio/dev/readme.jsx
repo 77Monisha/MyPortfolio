@@ -6,7 +6,7 @@ export default function Readme() {
   const [title, stack] = ABOUT.headline.split(" | ");
 
   return (
-    <section id="overview" aria-labelledby="readme-title" className="scroll-mt-32">
+    <section id="overview" aria-labelledby="readme-title">
       <FileCard icon={BookOpen} path={["monisha-chaurasia", "README.md"]}>
         <div className="p-5 md:p-8">
           <p className="font-code text-xs text-pf-muted">{PROFILE.name}</p>
