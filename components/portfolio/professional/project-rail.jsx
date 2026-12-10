@@ -26,8 +26,8 @@ export default function ProjectRail({ children, label }) {
     const ro = new ResizeObserver(update);
     ro.observe(el);
 
-    // Cards cut off by the rail edge are dimmed (see data-peek styles), so
-    // half-visible, low-contrast text never reads as content.
+    // Cards cut off by the rail edge are dimmed slightly (see data-peek
+    // styles) to hint that they scroll into view.
     const io = new IntersectionObserver(
       (entries) =>
         entries.forEach((entry) => {
@@ -96,8 +96,10 @@ export default function ProjectRail({ children, label }) {
             "grid gap-5",
             "lg:-my-2 lg:flex lg:snap-x lg:snap-mandatory lg:overflow-x-auto lg:py-2 lg:pr-(--pf-bleed) lg:[scrollbar-width:none] lg:[&::-webkit-scrollbar]:hidden",
             "lg:[&>*]:w-[30rem] lg:[&>*]:shrink-0 lg:[&>*]:snap-start lg:[&>*]:transition-opacity lg:[&>*]:duration-300",
-            // A peeking card stays faint until it is scrolled or tabbed into view.
-            "lg:[&>[data-peek=true]]:opacity-40 lg:[&>[data-peek=true]:focus-within]:opacity-100",
+            // A peeking card is dimmed until it is scrolled or tabbed into view.
+            // 80% keeps its faintest (muted) text at about 4.9:1, above WCAG
+            // AA's 4.5:1; lower opacities fail (40% was about 2:1).
+            "lg:[&>[data-peek=true]]:opacity-80 lg:[&>[data-peek=true]:focus-within]:opacity-100",
           )}
         >
           {children}
