@@ -34,7 +34,7 @@ export default function GithubPortfolio() {
         <DevHeader />
         <main
           id="main"
-          className="mx-auto grid max-w-6xl gap-10 px-4 pb-16 pt-8 md:px-8 lg:grid-cols-[17rem_1fr] lg:gap-12 lg:pt-10"
+          className="mx-auto grid max-w-6xl grid-cols-1 gap-10 px-4 pb-16 pt-8 md:px-8 lg:grid-cols-[17rem_1fr] lg:gap-12 lg:pt-10"
         >
           <ProfileSidebar />
           <div className="min-w-0 space-y-14">

@@ -67,7 +67,10 @@ export default function Skills() {
           </SectionTitle>
         </div>
 
-        <div className="grid grid-cols-2 gap-x-6 gap-y-10 lg:grid-cols-[repeat(4,auto)] lg:justify-between">
+        {/* Two columns below lg, dropping to one when enlarged text leaves
+            less than 8rem each (each column is at least half the row, so it
+            never goes past two). */}
+        <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,max(8rem,calc((100%-1.5rem)/2))),1fr))] gap-x-6 gap-y-10 lg:grid-cols-[repeat(4,auto)] lg:justify-between">
           {P1_SKILL_GROUPS.map((group) => (
             <div key={group.title}>
               <h3 className="text-sm font-medium text-pf-text">

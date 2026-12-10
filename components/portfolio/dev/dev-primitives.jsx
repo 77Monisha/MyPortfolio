@@ -25,7 +25,7 @@ export function FileCard({ icon: Icon, path, meta, children, className }) {
       )}
     >
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-pf-border bg-pf-surface px-4 py-2.5">
-        <p className="flex min-w-0 items-center gap-2 font-code text-xs text-pf-muted">
+        <p className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1 font-code text-xs text-pf-muted">
           {Icon && <Icon aria-hidden className="size-3.5 shrink-0" />}
           {path.map((segment, i) => (
             <span key={segment} className="flex items-center gap-2">

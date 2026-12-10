@@ -29,7 +29,9 @@ export default function ProfileSidebar() {
     <section aria-labelledby="profile-name" className="space-y-5">
       <ViewToggle className="sm:hidden" />
 
-      <div className="flex items-center gap-4 lg:block">
+      {/* Name sits beside the avatar, and drops below it when enlarged text
+          leaves no room (basis-40), instead of running off the screen. */}
+      <div className="flex flex-wrap items-center gap-4 lg:block">
         <div className="relative shrink-0">
           <div
             aria-hidden
@@ -45,7 +47,7 @@ export default function ProfileSidebar() {
             <span className="sr-only lg:not-sr-only">open_to_work</span>
           </span>
         </div>
-        <div className="min-w-0 lg:mt-5">
+        <div className="min-w-0 flex-1 basis-40 lg:mt-5">
           <h1
             id="profile-name"
             className="font-display text-2xl leading-tight tracking-[-0.01em] lg:text-[1.75rem]"

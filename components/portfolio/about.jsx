@@ -29,11 +29,14 @@ export default function About() {
             <RichText text={P1_ABOUT.intro} />
           </p>
 
-          <dl className="grid grid-cols-3 divide-x divide-pf-border rounded-xl border border-pf-border bg-pf-card">
+          {/* Three across while they fit; with enlarged text on narrow screens
+              they wrap instead of overflowing. The 1px gap shows the border
+              colour behind, so dividers stay clean however they wrap. */}
+          <dl className="flex flex-wrap gap-px overflow-hidden rounded-xl border border-pf-border bg-pf-border">
             {P1_ABOUT.stats.map((stat) => (
               <div
                 key={stat.label}
-                className="flex flex-col-reverse gap-1 p-4 md:p-6"
+                className="flex flex-1 basis-0 flex-col-reverse gap-1 bg-pf-card p-4 md:p-6"
               >
                 <dt className="text-xs text-pf-muted">{stat.label}</dt>
                 <dd className="font-display text-2xl text-pf-text md:text-4xl">

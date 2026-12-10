@@ -24,7 +24,8 @@ export function ViewToggle({ className, fullWidth = false }) {
         className,
       )}
     >
-      <ul className={cn("flex", fullWidth && "w-full")}>
+      {/* Wraps instead of overflowing when text is enlarged on narrow screens. */}
+      <ul className={cn("flex flex-wrap", fullWidth && "w-full")}>
         {VIEWS.map((view) => {
           const active = view.paths.includes(pathname);
           return (
