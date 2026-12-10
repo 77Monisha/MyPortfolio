@@ -72,7 +72,7 @@ const COMMANDS = [
   {
     id: "resume",
     group: "Actions",
-    label: "Download resume",
+    label: `Download resume (${PROFILE.resumeInfo})`,
     keywords: "cv pdf",
     icon: Download,
     run: () => {

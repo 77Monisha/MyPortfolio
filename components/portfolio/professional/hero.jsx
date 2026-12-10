@@ -118,7 +118,12 @@ export default function Hero() {
             <ButtonLink href="#work" variant="primary" icon={ArrowUpRight}>
               View my work
             </ButtonLink>
-            <ButtonLink href={PROFILE.resume} download icon={Download}>
+            <ButtonLink
+              href={PROFILE.resume}
+              download
+              icon={Download}
+              meta={PROFILE.resumeInfo}
+            >
               Download resume
             </ButtonLink>
           </div>

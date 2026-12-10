@@ -64,6 +64,7 @@ export function ButtonLink({
   className,
   icon: Icon,
   external,
+  meta,
   ...rest
 }) {
   return (
@@ -79,6 +80,7 @@ export function ButtonLink({
       {...rest}
     >
       {children}
+      {meta && <span className="font-normal opacity-70">({meta})</span>}
       {Icon && (
         <Icon
           aria-hidden
