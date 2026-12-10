@@ -33,10 +33,15 @@ const COMMANDS = [
     label: section.label,
     icon: section.icon,
     run: () => {
+      const target = document.getElementById(section.id);
+      if (!target) return;
       const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      document
-        .getElementById(section.id)
-        ?.scrollIntoView({ behavior: reduce ? "auto" : "smooth" });
+      target.scrollIntoView({ behavior: reduce ? "auto" : "smooth" });
+      // Closing the dialog returns focus to whatever opened it (usually the
+      // header button). Move it into the section so Tab continues from there
+      // and screen readers announce where they landed.
+      if (!target.hasAttribute("tabindex")) target.setAttribute("tabindex", "-1");
+      target.focus({ preventScroll: true });
       history.replaceState(null, "", `#${section.id}`);
     },
   })),
