@@ -52,7 +52,7 @@ function AccessibilityVisual() {
           {score}
         </span>
       </div>
-      <ul className="space-y-1 whitespace-nowrap font-code text-[11px] text-pf-muted">
+      <ul className="space-y-1 whitespace-nowrap font-code text-xs text-pf-muted">
         {SEVERITIES.map((s) => (
           <li key={s.label} className="flex items-center gap-2">
             <span className={`size-1.5 rounded-full ${s.color}`} aria-hidden />
@@ -90,7 +90,7 @@ function PriceVisual() {
           className="stroke-pf-orange"
         />
       </svg>
-      <p className="mt-2 flex items-center gap-1.5 text-[11px] text-pf-orange">
+      <p className="mt-2 flex items-center gap-1.5 text-xs text-pf-orange">
         <BellRing className="size-3.5" aria-hidden /> Price drop detected
       </p>
     </figure>
@@ -160,7 +160,7 @@ function ProjectCard({ project }) {
           data-pixel-clear
           className="order-1 flex items-center gap-3 sm:order-none sm:col-start-1 sm:row-start-1"
         >
-          <span className="rounded-md border border-pf-border px-1.5 py-0.5 font-code text-[11px] text-pf-muted">
+          <span className="rounded-md border border-pf-border px-1.5 py-0.5 font-code text-xs text-pf-muted">
             {project.index}
           </span>
           <h3
@@ -200,7 +200,7 @@ function ProjectCard({ project }) {
           data-pixel-clear
           className="relative mt-3 text-sm leading-relaxed text-pf-muted"
         >
-          <span className="font-code text-[11px] uppercase tracking-[0.16em] text-pf-orange">
+          <span className="font-code text-xs uppercase tracking-[0.16em] text-pf-orange">
             Challenge
           </span>{" "}
           {project.challenge}

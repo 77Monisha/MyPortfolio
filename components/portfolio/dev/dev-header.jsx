@@ -100,7 +100,7 @@ export default function DevHeader() {
                   <Icon aria-hidden className="size-4" />
                   {label}
                   {count != null && (
-                    <span className="rounded-full bg-pf-border px-1.5 py-px font-code text-[11px] text-pf-text">
+                    <span className="rounded-full bg-pf-border px-1.5 py-px font-code text-xs text-pf-text">
                       {count}
                     </span>
                   )}

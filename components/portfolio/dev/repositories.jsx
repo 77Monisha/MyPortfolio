@@ -27,7 +27,7 @@ function RepoCard({ project }) {
             Source on GitHub, opens in a new tab
           </span>
         </h3>
-        <span className="ml-auto shrink-0 rounded-full border border-pf-border px-2 py-0.5 text-[11px] text-pf-muted">
+        <span className="ml-auto shrink-0 rounded-full border border-pf-border px-2 py-0.5 text-xs text-pf-muted">
           Public
         </span>
       </div>
