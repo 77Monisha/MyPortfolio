@@ -20,7 +20,7 @@ function RepoCard({ project }) {
             target="_blank"
             rel="noopener noreferrer"
             aria-describedby={`repo-${project.id}-desc`}
-            className="font-code text-sm font-medium text-pf-accent hover:underline"
+            className="pf-tap font-code text-sm font-medium text-pf-accent hover:underline"
           >
             {project.name}
           </a>
@@ -48,7 +48,7 @@ function RepoCard({ project }) {
           href={project.live}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-1.5 transition-colors hover:text-pf-text"
+          className="pf-tap inline-flex items-center gap-1.5 transition-colors hover:text-pf-text"
         >
           <Globe aria-hidden className="size-3.5" />
           Live demo
@@ -58,7 +58,7 @@ function RepoCard({ project }) {
           href={project.github}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-1.5 transition-colors hover:text-pf-text"
+          className="pf-tap inline-flex items-center gap-1.5 transition-colors hover:text-pf-text"
         >
           <FaGithub aria-hidden className="size-3.5" />
           Source

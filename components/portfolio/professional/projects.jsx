@@ -241,7 +241,7 @@ function ProjectCard({ project }) {
           href={project.live}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-2 rounded-lg border border-pf-border bg-pf-bg/40 px-4 py-2.5 text-sm text-pf-text transition-colors hover:border-pf-muted"
+          className="pf-tap inline-flex items-center gap-2 rounded-lg border border-pf-border bg-pf-bg/40 px-4 py-2.5 text-sm text-pf-text transition-colors hover:border-pf-muted"
         >
           View project
           <ArrowUpRight
@@ -254,7 +254,7 @@ function ProjectCard({ project }) {
           href={project.github}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-1.5 text-sm text-pf-muted transition-colors hover:text-pf-text"
+          className="pf-tap inline-flex items-center gap-1.5 text-sm text-pf-muted transition-colors hover:text-pf-text"
         >
           <FaGithub aria-hidden className="size-4" />
           Source
@@ -286,7 +286,7 @@ export default function Projects() {
             href={PROFILE.github}
             target="_blank"
             rel="noopener noreferrer"
-            className="group inline-flex items-center gap-1.5 border-b border-pf-muted/50 pb-0.5 text-sm text-pf-text hover:border-pf-text"
+            className="pf-tap group inline-flex items-center gap-1.5 border-b border-pf-muted/50 pb-0.5 text-sm text-pf-text hover:border-pf-text"
           >
             View all projects
             <ArrowUpRight

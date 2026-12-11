@@ -37,7 +37,7 @@ export default function DevContact() {
                   href={c.href}
                   {...(c.external && { target: "_blank", rel: "noopener noreferrer" })}
                   {...(c.download && { download: true })}
-                  className="text-pf-text underline [overflow-wrap:anywhere] decoration-pf-border underline-offset-4 transition-colors hover:decoration-pf-accent"
+                  className="pf-tap text-pf-text underline [overflow-wrap:anywhere] decoration-pf-border underline-offset-4 transition-colors hover:decoration-pf-accent"
                 >
                   {c.label}
                   {c.meta && (

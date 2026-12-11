@@ -29,7 +29,7 @@ export default function SiteHeader() {
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 md:px-8">
         <a
           href="#top"
-          className="font-code text-[13px] font-medium tracking-[0.08em] text-pf-text"
+          className="pf-tap font-code text-[13px] font-medium tracking-[0.08em] text-pf-text"
         >
           {PROFILE.wordmark}
         </a>
@@ -68,7 +68,7 @@ export default function SiteHeader() {
               status ping. Same label in both states; aria-pressed says which. */}
           <button
             type="button"
-            className="grid size-9 place-items-center rounded-full border border-pf-border text-pf-muted transition-colors hover:text-pf-text"
+            className="pf-tap grid size-9 place-items-center rounded-full border border-pf-border text-pf-muted transition-colors hover:text-pf-text"
             aria-pressed={motionPaused}
             aria-label="Pause animations"
             title={motionPaused ? "Play animations" : "Pause animations"}
@@ -83,7 +83,7 @@ export default function SiteHeader() {
 
           <button
             type="button"
-            className="-mr-2 rounded-md p-2 text-pf-text lg:hidden"
+            className="pf-tap -mr-2 rounded-md p-2 text-pf-text lg:hidden"
             aria-expanded={open}
             aria-controls="mobile-menu"
             aria-label={open ? "Close menu" : "Open menu"}

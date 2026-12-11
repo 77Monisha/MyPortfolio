@@ -34,7 +34,7 @@ export function ViewToggle({ className, fullWidth = false }) {
                 href={view.href}
                 aria-current={active ? "page" : undefined}
                 className={cn(
-                  "block rounded-full px-4 py-1.5 text-xs font-medium transition-colors duration-200",
+                  "pf-tap block rounded-full px-4 py-1.5 text-xs font-medium transition-colors duration-200",
                   fullWidth && "py-2.5 text-center text-sm",
                   active
                     ? "bg-pf-accent text-pf-bg"
