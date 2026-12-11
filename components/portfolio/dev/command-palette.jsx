@@ -18,6 +18,7 @@ import {
   Download,
   LayoutTemplate,
   Search,
+  X,
 } from "lucide-react";
 import { FaGithub, FaLinkedin } from "react-icons/fa6";
 import { PROFILE, PROJECTS, SIDE_PROJECTS } from "@/lib/portfolio-data";
@@ -247,9 +248,19 @@ export function CommandPaletteProvider({ children }) {
             onKeyDown={onInputKeyDown}
             className="pf-palette-input h-12 min-w-0 flex-1 bg-transparent text-sm text-pf-text placeholder:text-pf-muted"
           />
-          <kbd className="rounded border border-pf-border px-1.5 py-0.5 font-code text-xs text-pf-muted">
+          {/* Keyboard hint for mouse/keyboard users; touch screens get a real
+              close button instead (there's no Esc key to press). */}
+          <kbd className="rounded border border-pf-border px-1.5 py-0.5 font-code text-xs text-pf-muted pointer-coarse:hidden">
             esc
           </kbd>
+          <button
+            type="button"
+            aria-label="Close"
+            onClick={() => dialogRef.current.close()}
+            className="pf-tap -mr-1.5 hidden size-8 shrink-0 place-items-center rounded-md text-pf-muted hover:text-pf-text pointer-coarse:grid"
+          >
+            <X aria-hidden className="size-4" />
+          </button>
         </div>
 
         <div
@@ -289,7 +300,10 @@ export function CommandPaletteProvider({ children }) {
                       {cmd.external && <span className="sr-only"> (opens in a new tab)</span>}
                     </span>
                     {active && (
-                      <CornerDownLeft aria-hidden className="size-3.5 text-pf-muted" />
+                      <CornerDownLeft
+                        aria-hidden
+                        className="size-3.5 text-pf-muted pointer-coarse:hidden"
+                      />
                     )}
                   </div>
                 );
