@@ -130,6 +130,12 @@
   html:has(.pf-pro) {
     scroll-padding-top: 5rem;
   }
+  /* Short screens: only the section tabs stay pinned on / (see DevHeader). */
+  @media (max-height: 30rem) {
+    html:not(:has(.pf-pro)) {
+      scroll-padding-top: 4rem;
+    }
+  }
 
   /* Smooth scrolling only for people who haven't asked to reduce motion.
      Covers <html>, which is what actually scrolls the page. */
