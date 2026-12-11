@@ -15,6 +15,30 @@ function toMonthDate(label) {
   return `${year}-${String(index + 1).padStart(2, "0")}`;
 }
 
+// "Apr 2024" -> <time>, "Present" stays text.
+function MonthDate({ label }) {
+  return label === "Present" ? (
+    label
+  ) : (
+    <time dateTime={toMonthDate(label)}>{label}</time>
+  );
+}
+
+// A "Mar 2026 – Present" style range. The dash is hidden from screen readers
+// (often read as "dash" or skipped) and a visually hidden "to" stands in.
+function Period({ text }) {
+  const [start, end] = text.split(" – ");
+  if (!end) return text;
+  return (
+    <>
+      <MonthDate label={start} />
+      <span aria-hidden> – </span>
+      <span className="sr-only"> to </span>
+      <MonthDate label={end} />
+    </>
+  );
+}
+
 function ProjectList({ projects }) {
   return (
     <ul className="mt-3 space-y-4">
@@ -153,7 +177,7 @@ export default function Experience() {
                               )}
                             </h4>
                             <p className="mt-0.5 font-code text-xs uppercase tracking-[0.12em] text-pf-muted">
-                              {position.period}
+                              <Period text={position.period} />
                             </p>
                           </>
                         )}
