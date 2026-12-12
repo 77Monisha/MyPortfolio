@@ -40,18 +40,29 @@ export default function Contact() {
           I&apos;m open to Software Engineering opportunities - full-time roles
           or just a chat. Feel free to reach out.
         </p>
-        <div className="mt-8 flex flex-wrap justify-center gap-3">
+        <div className="mt-8 grid w-full max-w-md gap-3 sm:grid-cols-2">
           <ButtonLink
             href={`mailto:${PROFILE.email}`}
             variant="primary"
             icon={Mail}
+            className="w-full"
           >
             Email me
           </ButtonLink>
-          <ButtonLink href={PROFILE.linkedin} icon={FaLinkedin} external>
+          <ButtonLink
+            href={PROFILE.linkedin}
+            icon={FaLinkedin}
+            external
+            className="w-full"
+          >
             LinkedIn
           </ButtonLink>
-          <ButtonLink href={PROFILE.github} icon={FaGithub} external>
+          <ButtonLink
+            href={PROFILE.github}
+            icon={FaGithub}
+            external
+            className="w-full"
+          >
             GitHub
           </ButtonLink>
           <ButtonLink
@@ -59,6 +70,7 @@ export default function Contact() {
             icon={Download}
             download
             meta={PROFILE.resumeInfo}
+            className="w-full"
           >
             Resume
           </ButtonLink>
