@@ -132,7 +132,7 @@ export default function DevHeader() {
         >
           <span
             aria-hidden
-            className="grid size-7 shrink-0 place-items-center rounded-full border border-pf-border bg-pf-card font-display text-[11px] text-pf-accent"
+            className="grid size-7 shrink-0 place-items-center rounded-full border border-pf-border bg-pf-card font-display text-xs text-pf-accent"
           >
             MC
           </span>

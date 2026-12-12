@@ -123,7 +123,7 @@ export default function CommitHistory() {
                             </p>
                             <code
                               aria-hidden
-                              className="mt-0.5 hidden shrink-0 rounded border border-pf-border px-1.5 py-0.5 font-code text-[11px] text-pf-muted/80 sm:block"
+                              className="mt-0.5 hidden shrink-0 rounded border border-pf-border px-1.5 py-0.5 font-code text-xs text-pf-muted/80 sm:block"
                             >
                               {shortHash(highlight)}
                             </code>
