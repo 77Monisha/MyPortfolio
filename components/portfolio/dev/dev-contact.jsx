@@ -43,7 +43,7 @@ export default function DevContact() {
                   {c.meta && (
                     <>
                       {" "}
-                      <span className="whitespace-nowrap text-pf-muted">({c.meta})</span>
+                      <span className="sr-only">({c.meta})</span>
                     </>
                   )}
                   {c.external && <span className="sr-only"> (opens in a new tab)</span>}

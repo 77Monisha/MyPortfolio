@@ -80,7 +80,8 @@ export function ButtonLink({
       {...rest}
     >
       {children}
-      {meta && <span className="font-normal opacity-70">({meta})</span>}
+      {/* File type and size are read out but not shown. */}
+      {meta && <span className="sr-only">({meta})</span>}
       {Icon && (
         <Icon
           aria-hidden
