@@ -15,9 +15,16 @@ export default function Readme() {
             className="mt-2 font-display text-[clamp(1.6rem,3.2vw,2.2rem)] leading-[1.1] tracking-[-0.02em]"
           >
             {title}{" "}
-            <span className="text-pf-muted">
-              <span aria-hidden>| </span>
-              {stack}
+            {/* On phones the stack drops to its own line; each tech stays whole
+                so a break can only fall between items, never inside one. */}
+            <span className="block text-pf-muted sm:inline">
+              <span aria-hidden className="hidden sm:inline">| </span>
+              {stack.split(" · ").map((tech, i) => (
+                <span key={tech}>
+                  {i > 0 && " · "}
+                  <span className="whitespace-nowrap">{tech}</span>
+                </span>
+              ))}
             </span>
           </h2>
           <p className="mt-4 max-w-2xl text-[15px] leading-relaxed text-pf-muted">
