@@ -175,9 +175,9 @@ export default function Experience() {
                             <h4 className="text-[15px] font-medium leading-snug text-pf-text">
                               {/* The last word and the badge never separate, so
                                   the badge can't wrap onto a line of its own. */}
-                              {position.role.slice(0, position.role.lastIndexOf(" ") + 1)}
+                              {position.role.split(" ").slice(0, -2).join(" ")}{" "}
                               <span className="whitespace-nowrap">
-                                {position.role.slice(position.role.lastIndexOf(" ") + 1)}
+                                {position.role.split(" ").slice(-2).join("\u00a0")}
                                 {position.promoted && (
                                   <span className="ml-2.5 inline-block rounded-full border border-pf-accent/40 bg-pf-accent/10 px-2 py-0.5 align-middle font-code text-xs uppercase tracking-[0.14em] text-pf-accent">
                                     Promoted

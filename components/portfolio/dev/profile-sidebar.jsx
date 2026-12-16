@@ -84,13 +84,10 @@ export default function ProfileSidebar() {
         </ButtonLink>
       </div>
 
-      <dl className="flex flex-wrap gap-x-3 gap-y-1 text-[13px] text-pf-muted">
-        {ABOUT.stats.map((stat, i) => (
-          <div key={stat.label} className="flex flex-row-reverse gap-1">
-            <dt>
-              {stat.label.toLowerCase()}
-              {i < ABOUT.stats.length - 1 && <span aria-hidden> ·</span>}
-            </dt>
+      <dl className="flex flex-wrap gap-x-5 gap-y-1 text-[13px] text-pf-muted">
+        {ABOUT.stats.map((stat) => (
+          <div key={stat.label} className="flex flex-row-reverse gap-1 whitespace-nowrap">
+            <dt>{stat.label.toLowerCase()}</dt>
             <dd className="font-medium text-pf-text">{stat.value}</dd>
           </div>
         ))}
