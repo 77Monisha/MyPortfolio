@@ -49,13 +49,17 @@ function ProjectList({ projects }) {
               href={project.link}
               target="_blank"
               rel="noopener noreferrer"
-              className="pf-tap group inline-flex items-center gap-1.5 text-sm font-medium text-pf-accent transition-colors hover:text-pf-text"
+              className="pf-tap group inline text-sm font-medium text-pf-accent transition-colors hover:text-pf-text"
             >
-              {project.name}
-              <ArrowUpRight
-                aria-hidden
-                className="size-3.5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-              />
+              {project.name.slice(0, project.name.lastIndexOf(" ") + 1)}
+              {/* Last word and arrow stay together so a wrapped title keeps the arrow beside it. */}
+              <span className="whitespace-nowrap">
+                {project.name.slice(project.name.lastIndexOf(" ") + 1)}
+                <ArrowUpRight
+                  aria-hidden
+                  className="ml-1.5 inline-block size-3.5 align-[-0.125em] transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                />
+              </span>
               <span className="sr-only">(opens in a new tab)</span>
             </a>
           ) : (
