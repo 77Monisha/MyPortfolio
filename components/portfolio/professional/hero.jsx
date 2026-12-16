@@ -114,8 +114,13 @@ export default function Hero() {
             ))}
           </ul>
 
-          <div className="mt-8 flex flex-col items-start gap-3 sm:mt-9 sm:flex-row sm:flex-wrap">
-            <ButtonLink href="#work" variant="primary" icon={ArrowUpRight}>
+          <div className="mt-8 flex flex-col gap-3 sm:mt-9 sm:flex-row sm:flex-wrap">
+            <ButtonLink
+              href="#work"
+              variant="primary"
+              icon={ArrowUpRight}
+              className="w-full sm:w-auto sm:min-w-40"
+            >
               View my work
             </ButtonLink>
             <ButtonLink
@@ -123,6 +128,7 @@ export default function Hero() {
               download
               icon={Download}
               meta={PROFILE.resumeInfo}
+              className="w-full sm:w-auto sm:min-w-40"
             >
               Download resume
             </ButtonLink>

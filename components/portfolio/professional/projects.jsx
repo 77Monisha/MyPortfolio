@@ -235,13 +235,13 @@ function ProjectCard({ project }) {
 
       <div
         data-pixel-clear
-        className="relative mt-auto flex items-center justify-end gap-4 pt-5 sm:justify-start"
+        className="relative mt-auto flex items-center gap-4 pt-5"
       >
         <a
           href={project.live}
           target="_blank"
           rel="noopener noreferrer"
-          className="pf-tap inline-flex items-center gap-2 rounded-lg border border-pf-border bg-pf-bg/40 px-4 py-2.5 text-sm text-pf-text transition-colors hover:border-pf-muted"
+          className="pf-tap inline-flex flex-1 items-center justify-center gap-2 rounded-lg border border-pf-border bg-pf-bg/40 px-4 py-2.5 text-sm text-pf-text transition-colors hover:border-pf-muted sm:flex-none"
         >
           View project
           <ArrowUpRight
