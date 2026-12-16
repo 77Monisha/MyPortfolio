@@ -5,7 +5,7 @@ import {
   PROFILE,
 } from "@/lib/portfolio-data";
 import { cn } from "@/lib/utils";
-import { ButtonLink, Eyebrow } from "../primitives";
+import { ButtonLink, Eyebrow, NlFlag } from "../primitives";
 import { ViewToggle } from "../view-mode";
 import PixelField from "./pixel-field";
 
@@ -133,7 +133,8 @@ export default function Hero() {
               <span className="absolute inline-flex size-full animate-ping rounded-full bg-pf-green opacity-40 motion-reduce:hidden" />
               <span className="relative inline-flex size-2 rounded-full bg-pf-green" />
             </span>
-            Open to international opportunities
+            Open to relocating to the Netherlands
+            <NlFlag />
           </p>
         </div>
 
