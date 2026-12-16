@@ -15,7 +15,7 @@ import SkillsFile from "./skills-file";
 export const githubPortfolioMetadata = pageMetadata({
   title: "Monisha Chaurasia — Software Engineer Portfolio",
   description:
-    "Monisha Chaurasia's developer profile: README, pinned repositories, experience and skills. Software Development Engineer II building with React, Next.js and TypeScript. Open to relocation to the Netherlands.",
+    "Monisha Chaurasia's developer profile: README, pinned repositories, experience and skills. Frontend Engineer (SDE II at Hawk MarTech) building with React, Next.js and TypeScript. Open to relocation to the Netherlands.",
   path: "/",
 });
 
