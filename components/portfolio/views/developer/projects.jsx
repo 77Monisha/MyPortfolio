@@ -1,11 +1,7 @@
 import { ArrowUpRight, BellRing } from "lucide-react";
 import { FaGithub } from "react-icons/fa6";
-import {
-  DEVELOPER_PROJECTS,
-  PROFILE,
-  PROJECTS,
-  SIDE_PROJECTS,
-} from "@/lib/portfolio-data";
+import { PROFILE } from "@/lib/content/profile";
+import { DEVELOPER_PROJECTS } from "@/lib/content/projects";
 import { Eyebrow, RichText, SectionTitle, TagList } from "../../primitives";
 import PixelField from "./pixel-field";
 import ProjectRail from "./project-rail";
@@ -122,20 +118,6 @@ const CARD_HAZE = {
     "bg-[radial-gradient(ellipse_75%_40%_at_50%_100%,rgb(214_150_70/0.1),transparent_75%)]",
   default: "",
 };
-
-// Card copy lives in DEVELOPER_PROJECTS; links come from PROJECTS / SIDE_PROJECTS so
-// they stay in one place.
-const LINKS = Object.fromEntries(
-  [...PROJECTS, ...SIDE_PROJECTS].map((p) => [
-    p.id,
-    { live: p.live, github: p.github },
-  ]),
-);
-const CARDS = DEVELOPER_PROJECTS.map((card, i) => ({
-  ...card,
-  ...LINKS[card.id],
-  index: String(i + 1).padStart(2, "0"),
-}));
 
 // Mobile stacks title → visual → purpose; from `sm` the visual sits to the
 // right of the title. Description, challenge, highlights, tech and links run
@@ -299,7 +281,7 @@ export default function Projects() {
 
         <div className="mt-10">
           <ProjectRail label="Projects">
-            {CARDS.map((project) => (
+            {DEVELOPER_PROJECTS.map((project) => (
               <ProjectCard key={project.id} project={project} />
             ))}
           </ProjectRail>

@@ -1,5 +1,5 @@
 import { Braces, FileJson } from "lucide-react";
-import { SKILL_GROUPS } from "@/lib/portfolio-data";
+import { SKILL_GROUPS } from "@/lib/content/skills";
 import { DevSectionHeading, FileCard } from "./dev-primitives";
 
 // "State & Data" → "stateAndData"

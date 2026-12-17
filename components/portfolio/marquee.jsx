@@ -1,4 +1,4 @@
-import { MARQUEE_WORDS } from "@/lib/portfolio-data";
+import { MARQUEE_WORDS } from "@/lib/content/profile";
 
 // Slow editorial ticker between sections. Purely decorative; stops under
 // prefers-reduced-motion and when animations are paused from the header

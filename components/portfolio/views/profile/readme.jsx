@@ -1,5 +1,5 @@
 import { BookOpen } from "lucide-react";
-import { ABOUT, PROFILE, TERMINAL_LINES } from "@/lib/portfolio-data";
+import { ABOUT, PROFILE, TERMINAL_LINES } from "@/lib/content/profile";
 import { FileCard } from "./dev-primitives";
 
 export default function Readme() {

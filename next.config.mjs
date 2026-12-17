@@ -6,7 +6,7 @@ const root = path.dirname(fileURLToPath(import.meta.url));
 
 // The resume's size, read at build time so download links stay accurate when
 // the PDF is replaced. Keep the file name in sync with PROFILE.resume in
-// lib/portfolio-data.js; a missing file fails the build.
+// lib/content/profile.js; a missing file fails the build.
 function fileSize(file) {
   const bytes = statSync(path.join(root, "public", file)).size;
   return bytes < 1024 * 1024

@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight } from "lucide-react";
-import { PROFILE } from "@/lib/portfolio-data";
+import { PROFILE } from "@/lib/content/profile";
 import { cn } from "@/lib/utils";
 import { ButtonLink } from "../../primitives";
 import { ViewToggle } from "../../view-mode";
