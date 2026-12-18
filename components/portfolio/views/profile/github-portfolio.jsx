@@ -1,6 +1,6 @@
 import { portfolioFonts } from "@/lib/portfolio-fonts";
 import { pageMetadata } from "@/lib/site";
-import SiteFooter from "../site-footer";
+import SiteFooter from "../../site-footer";
 import CommitHistory from "./commit-history";
 import { CommandPaletteProvider } from "./command-palette";
 import DevContact from "./dev-contact";

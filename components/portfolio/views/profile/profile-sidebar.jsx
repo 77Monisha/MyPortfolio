@@ -1,8 +1,8 @@
 import { Building2, Download, Mail, MapPin } from "lucide-react";
 import { FaGithub, FaLinkedin } from "react-icons/fa6";
 import { ABOUT, CAREER, PROFILE } from "@/lib/portfolio-data";
-import { ButtonLink } from "../primitives";
-import { ViewToggle } from "../view-mode";
+import { ButtonLink } from "../../primitives";
+import { ViewToggle } from "../../view-mode";
 
 const TONES = {
   accent: "bg-pf-accent",

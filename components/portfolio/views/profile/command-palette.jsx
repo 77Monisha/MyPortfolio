@@ -89,7 +89,7 @@ const COMMANDS = [
     label: "Switch to Developer view",
     keywords: "detailed view toggle",
     icon: LayoutTemplate,
-    run: ({ router }) => router.push("/p1"),
+    run: ({ router }) => router.push("/developer"),
   },
   {
     id: "github",

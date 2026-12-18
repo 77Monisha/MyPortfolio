@@ -1,6 +1,6 @@
 import GithubPortfolio, {
   githubPortfolioMetadata,
-} from "@/components/portfolio/dev/github-portfolio";
+} from "@/components/portfolio/views/profile/github-portfolio";
 
 export const metadata = githubPortfolioMetadata;
 

@@ -5,11 +5,11 @@ import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
 
 // Professional (the GitHub-style profile at /) is the
-// default; Developer (/p1) is the more detailed alternative. Each view is its
+// default; Developer (/developer) is the more detailed alternative. Each view is its
 // own route, so the toggle is navigation rather than local state.
 const VIEWS = [
   { href: "/", label: "Professional", paths: ["/"] },
-  { href: "/p1", label: "Developer", paths: ["/p1"] },
+  { href: "/developer", label: "Developer", paths: ["/developer"] },
 ];
 
 export function ViewToggle({ className, fullWidth = false }) {

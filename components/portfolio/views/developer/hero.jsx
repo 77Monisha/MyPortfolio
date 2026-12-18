@@ -1,12 +1,12 @@
 import { ArrowUpRight, Download } from "lucide-react";
 import {
   HERO_STACK,
-  P1_TERMINAL_LINES,
+  DEVELOPER_TERMINAL_LINES,
   PROFILE,
 } from "@/lib/portfolio-data";
 import { cn } from "@/lib/utils";
-import { ButtonLink, Eyebrow, NlFlag } from "../primitives";
-import { ViewToggle } from "../view-mode";
+import { ButtonLink, Eyebrow, NlFlag } from "../../primitives";
+import { ViewToggle } from "../../view-mode";
 import PixelField from "./pixel-field";
 
 // On mobile the terminal and stack are trimmed to what reads at a glance.
@@ -38,7 +38,7 @@ function Terminal() {
         <span className="font-code text-xs text-pf-muted">~/monisha</span>
       </div>
       <dl className="space-y-4 px-5 py-5 font-code text-[13px] leading-relaxed">
-        {P1_TERMINAL_LINES.map((line) => (
+        {DEVELOPER_TERMINAL_LINES.map((line) => (
           <div
             key={line.cmd}
             className={cn(!MOBILE_LINES.has(line.cmd) && "hidden sm:block")}

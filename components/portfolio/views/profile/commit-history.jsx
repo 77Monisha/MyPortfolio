@@ -1,6 +1,6 @@
 import { ArrowUpRight, GitCommitHorizontal } from "lucide-react";
 import { CAREER } from "@/lib/portfolio-data";
-import { RichText, TagList } from "../primitives";
+import { RichText, TagList } from "../../primitives";
 import { DevSectionHeading } from "./dev-primitives";
 
 // Stable decorative "commit hash" derived from the highlight text.

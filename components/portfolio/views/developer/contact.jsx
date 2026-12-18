@@ -1,8 +1,8 @@
 import { Download, Mail } from "lucide-react";
 import { FaGithub, FaLinkedin } from "react-icons/fa6";
 import { PROFILE } from "@/lib/portfolio-data";
-import { ButtonLink } from "../primitives";
-import WaterReflection from "../water-reflection";
+import { ButtonLink } from "../../primitives";
+import WaterReflection from "../../water-reflection";
 import CopyEmail from "./copy-email";
 import GlyphField from "./glyph-field";
 
