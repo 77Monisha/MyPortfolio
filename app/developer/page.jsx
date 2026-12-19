@@ -1,10 +1,10 @@
 import About from "@/components/portfolio/about";
 import Experience from "@/components/portfolio/experience";
 import Marquee from "@/components/portfolio/marquee";
-import Contact from "@/components/portfolio/professional/contact";
-import Hero from "@/components/portfolio/professional/hero";
-import Projects from "@/components/portfolio/professional/projects";
-import Skills from "@/components/portfolio/professional/skills";
+import Contact from "@/components/portfolio/views/developer/contact";
+import Hero from "@/components/portfolio/views/developer/hero";
+import Projects from "@/components/portfolio/views/developer/projects";
+import Skills from "@/components/portfolio/views/developer/skills";
 import SiteFooter from "@/components/portfolio/site-footer";
 import SiteHeader from "@/components/portfolio/site-header";
 

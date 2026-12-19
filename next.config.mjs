@@ -27,6 +27,8 @@ const nextConfig = {
     return [
       { source: "/p2", destination: "/", permanent: true },
       { source: "/original-home", destination: "/", permanent: true },
+      // /p1 was renamed to say what the page is.
+      { source: "/p1", destination: "/developer", permanent: true },
     ];
   },
 };

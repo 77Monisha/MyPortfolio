@@ -4,8 +4,8 @@ import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight } from "lucide-react";
 import { PROFILE } from "@/lib/portfolio-data";
 import { cn } from "@/lib/utils";
-import { ButtonLink } from "../primitives";
-import { ViewToggle } from "../view-mode";
+import { ButtonLink } from "../../primitives";
+import { ViewToggle } from "../../view-mode";
 import { CommandPaletteTrigger } from "./command-palette";
 import { DEV_SECTIONS } from "./sections";
 

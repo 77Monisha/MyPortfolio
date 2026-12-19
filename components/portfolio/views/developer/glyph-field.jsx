@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 import { isMotionPaused, onMotionChange } from "@/lib/motion-pause";
 import { cn } from "@/lib/utils";
-import { SYMBOLS } from "../code-symbol-field";
+import { SYMBOLS } from "../../code-symbol-field";
 import { valueNoise } from "./noise";
 
 const CELL_W = 13;

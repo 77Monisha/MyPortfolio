@@ -1,12 +1,12 @@
 import { ArrowUpRight, BellRing } from "lucide-react";
 import { FaGithub } from "react-icons/fa6";
 import {
-  P1_PROJECTS,
+  DEVELOPER_PROJECTS,
   PROFILE,
   PROJECTS,
   SIDE_PROJECTS,
 } from "@/lib/portfolio-data";
-import { Eyebrow, RichText, SectionTitle, TagList } from "../primitives";
+import { Eyebrow, RichText, SectionTitle, TagList } from "../../primitives";
 import PixelField from "./pixel-field";
 import ProjectRail from "./project-rail";
 
@@ -123,7 +123,7 @@ const CARD_HAZE = {
   default: "",
 };
 
-// Card copy lives in P1_PROJECTS; links come from PROJECTS / SIDE_PROJECTS so
+// Card copy lives in DEVELOPER_PROJECTS; links come from PROJECTS / SIDE_PROJECTS so
 // they stay in one place.
 const LINKS = Object.fromEntries(
   [...PROJECTS, ...SIDE_PROJECTS].map((p) => [
@@ -131,7 +131,7 @@ const LINKS = Object.fromEntries(
     { live: p.live, github: p.github },
   ]),
 );
-const CARDS = P1_PROJECTS.map((card, i) => ({
+const CARDS = DEVELOPER_PROJECTS.map((card, i) => ({
   ...card,
   ...LINKS[card.id],
   index: String(i + 1).padStart(2, "0"),

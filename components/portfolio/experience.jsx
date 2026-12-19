@@ -1,5 +1,5 @@
 import { ArrowUpRight } from "lucide-react";
-import { P1_EXPERIENCE } from "@/lib/portfolio-data";
+import { DEVELOPER_EXPERIENCE } from "@/lib/portfolio-data";
 import { Eyebrow, RichText, SectionTitle, TagList } from "./primitives";
 
 const MONTHS = "jan feb mar apr may jun jul aug sep oct nov dec".split(" ");
@@ -105,7 +105,7 @@ export default function Experience() {
         </div>
 
         <ol className="relative">
-          {P1_EXPERIENCE.map((job, i) => {
+          {DEVELOPER_EXPERIENCE.map((job, i) => {
             const single = job.positions.length === 1;
             return (
               <li
@@ -113,7 +113,7 @@ export default function Experience() {
                 className="relative grid gap-x-8 pb-16 pl-8 last:pb-0 md:grid-cols-[7rem_1fr] md:pl-0"
               >
                 {/* Timeline rail + dot. Rail sits left on mobile, between columns on desktop. */}
-                {i < P1_EXPERIENCE.length - 1 && (
+                {i < DEVELOPER_EXPERIENCE.length - 1 && (
                   <span
                     aria-hidden
                     className="absolute bottom-0 left-[5px] top-2 w-px bg-pf-border md:left-[calc(7rem+1rem+5px)]"
