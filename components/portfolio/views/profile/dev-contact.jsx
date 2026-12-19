@@ -1,5 +1,5 @@
 import { SquareTerminal } from "lucide-react";
-import { ABOUT, PROFILE } from "@/lib/portfolio-data";
+import { ABOUT, PROFILE } from "@/lib/content/profile";
 import { DevSectionHeading } from "./dev-primitives";
 
 const CHANNELS = [

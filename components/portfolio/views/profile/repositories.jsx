@@ -1,6 +1,7 @@
 import { ArrowUpRight, BookMarked, Globe } from "lucide-react";
 import { FaGithub } from "react-icons/fa6";
-import { PROFILE, PROJECTS, SIDE_PROJECTS } from "@/lib/portfolio-data";
+import { PROFILE } from "@/lib/content/profile";
+import { PROJECTS, SIDE_PROJECTS } from "@/lib/content/projects";
 import { DevSectionHeading, TopicList } from "./dev-primitives";
 
 function RepoCard({ project }) {

@@ -1,4 +1,4 @@
-import { PROFILE } from "@/lib/portfolio-data";
+import { PROFILE } from "@/lib/content/profile";
 import CurrentYear from "./current-year";
 
 export default function SiteFooter() {

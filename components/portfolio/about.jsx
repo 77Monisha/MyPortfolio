@@ -1,4 +1,4 @@
-import { DEVELOPER_ABOUT } from "@/lib/portfolio-data";
+import { DEVELOPER_ABOUT } from "@/lib/content/profile";
 import { Eyebrow, RichText, SectionTitle } from "./primitives";
 
 const TONES = {

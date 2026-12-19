@@ -7,7 +7,7 @@ import {
   setMotionPaused,
   useMotionPaused,
 } from "@/lib/motion-pause";
-import { NAV_LINKS, PROFILE } from "@/lib/portfolio-data";
+import { NAV_LINKS, PROFILE } from "@/lib/content/profile";
 import { ButtonLink } from "./primitives";
 import { ViewToggle } from "./view-mode";
 

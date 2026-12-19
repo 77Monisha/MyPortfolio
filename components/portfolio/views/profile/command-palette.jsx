@@ -21,7 +21,8 @@ import {
   X,
 } from "lucide-react";
 import { FaGithub, FaLinkedin } from "react-icons/fa6";
-import { PROFILE, PROJECTS, SIDE_PROJECTS } from "@/lib/portfolio-data";
+import { PROFILE } from "@/lib/content/profile";
+import { PROJECTS, SIDE_PROJECTS } from "@/lib/content/projects";
 import { cn } from "@/lib/utils";
 import { DEV_SECTIONS } from "./sections";
 

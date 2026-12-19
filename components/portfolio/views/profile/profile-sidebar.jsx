@@ -1,6 +1,7 @@
 import { Building2, Download, Mail, MapPin } from "lucide-react";
 import { FaGithub, FaLinkedin } from "react-icons/fa6";
-import { ABOUT, CAREER, PROFILE } from "@/lib/portfolio-data";
+import { CAREER } from "@/lib/content/experience";
+import { ABOUT, PROFILE } from "@/lib/content/profile";
 import { ButtonLink } from "../../primitives";
 import { ViewToggle } from "../../view-mode";
 

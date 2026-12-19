@@ -1,5 +1,5 @@
 import { ArrowUpRight } from "lucide-react";
-import { DEVELOPER_EXPERIENCE } from "@/lib/portfolio-data";
+import { DEVELOPER_EXPERIENCE } from "@/lib/content/experience";
 import { Eyebrow, RichText, SectionTitle, TagList } from "./primitives";
 
 const MONTHS = "jan feb mar apr may jun jul aug sep oct nov dec".split(" ");

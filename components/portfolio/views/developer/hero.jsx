@@ -1,9 +1,5 @@
 import { ArrowUpRight, Download } from "lucide-react";
-import {
-  HERO_STACK,
-  DEVELOPER_TERMINAL_LINES,
-  PROFILE,
-} from "@/lib/portfolio-data";
+import { HERO_STACK, DEVELOPER_TERMINAL_LINES, PROFILE } from "@/lib/content/profile";
 import { cn } from "@/lib/utils";
 import { ButtonLink, Eyebrow, NlFlag } from "../../primitives";
 import { ViewToggle } from "../../view-mode";

@@ -5,7 +5,7 @@ import {
   GitCommitHorizontal,
   SquareTerminal,
 } from "lucide-react";
-import { PROJECTS, SIDE_PROJECTS } from "@/lib/portfolio-data";
+import { PROJECTS, SIDE_PROJECTS } from "@/lib/content/projects";
 
 // Section anchors for the GitHub-style Professional View, shared by the tab bar and the
 // command palette.

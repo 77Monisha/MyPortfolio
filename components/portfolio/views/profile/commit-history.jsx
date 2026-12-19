@@ -1,5 +1,5 @@
 import { ArrowUpRight, GitCommitHorizontal } from "lucide-react";
-import { CAREER } from "@/lib/portfolio-data";
+import { CAREER } from "@/lib/content/experience";
 import { RichText, TagList } from "../../primitives";
 import { DevSectionHeading } from "./dev-primitives";
 

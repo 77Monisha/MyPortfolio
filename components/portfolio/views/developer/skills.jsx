@@ -1,4 +1,4 @@
-import { DEVELOPER_SKILL_GROUPS } from "@/lib/portfolio-data";
+import { DEVELOPER_SKILL_GROUPS } from "@/lib/content/skills";
 import { Eyebrow, SectionTitle } from "../../primitives";
 import { SKILL_ICONS } from "../../skills";
 
