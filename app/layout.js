@@ -1,4 +1,3 @@
-import { ThemeProvider } from "@/components/theme-provider";
 import "./globals.css";
 import { SITE_URL, pageMetadata } from "@/lib/site";
 
@@ -21,18 +20,8 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" suppressHydrationWarning>
-      <head />
-      <body className="font-sans">
-        <ThemeProvider
-          attribute="class"
-          defaultTheme="system"
-          enableSystem
-          disableTransitionOnChange
-        >
-          {children}
-        </ThemeProvider>
-      </body>
+    <html lang="en">
+      <body className="font-sans">{children}</body>
     </html>
   );
 }
