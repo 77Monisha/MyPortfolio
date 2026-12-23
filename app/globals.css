@@ -123,6 +123,9 @@
      jumps and keyboard focus (WCAG 2.4.11 Focus Not Obscured). Header plus a
      little room: 98px on / (bar + section tabs), 65px on /developer. */
   html {
+    /* Both views are dark-only: keep native scrollbars and form controls dark
+       whatever the system theme. */
+    color-scheme: dark;
     scroll-padding-top: 8rem;
   }
   html:has(.pf-developer) {
